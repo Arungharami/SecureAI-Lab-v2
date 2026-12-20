@@ -1,0 +1,37 @@
+# Privacy
+
+SecureAI Lab v1.0.0 is designed so that it **does not collect personal data**.
+
+## Stored in your browser only
+
+`localStorage` keys on this origin:
+
+| Key | Contents |
+| --- | --- |
+| `secureai.ta.v1` | TA tasks, time sessions, timer, report drafts, checklists, settings |
+| `secureai.student.v1` | Pathway, quiz answers, lab runs, milestones |
+| `secureai.professor-demo.v1` | Demo approvals, responsibility matrix, rubric |
+| `secureai.audit.v1` | Local event log (settings, resets, exports, demo approvals) |
+| `secureai.theme`, `secureai.sidebar.collapsed` | UI preferences |
+| `*.backup.<timestamp>` | Automatic copy of a corrupted value before reset |
+
+You can export, import and reset this data in **Settings**. Clearing site data removes it.
+
+## On the server
+
+- No accounts, cookies for tracking, analytics scripts or advertising.
+- AI chat messages are processed in memory to produce a reply and are not stored. Personal data patterns (email, phone, SSN, card numbers, student IDs) are redacted before processing.
+- If an operator enables live AI, the redacted message and retrieved course excerpts are sent through the Vercel AI Gateway to the configured model provider.
+- The hosting provider keeps standard request logs (for example IP address, path and status). The application does not log request bodies.
+
+## Never collected
+
+Student names, IDs, submissions, scores or grades; signed employment documents; private emails; personal identification information.
+
+## Research
+
+No data from this platform is used for research. Any future educational research involving students requires institutional and research-ethics review **before** data collection.
+
+## FERPA note
+
+Because the prototype does not store education records, it is not a system of record. Official records remain in Canvas and university systems.

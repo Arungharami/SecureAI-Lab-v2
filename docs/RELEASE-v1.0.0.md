@@ -1,0 +1,11 @@
+# SecureAI Lab v1.0.0 release review
+
+Status: release candidate, not a production release. Package remains `1.0.0-alpha.1` until release approval. No release tag has been created.
+
+The implementation preserves the existing TA operating system, three deterministic security labs, professor/student demonstrations, offline AI assistants and local-only synthetic data. The release preparation adds a dedicated `/ta/readiness` dashboard, clean/warm unit reliability checks in CI, remote-origin end-to-end configuration and production deployment guards.
+
+Baseline evidence: commit `f42f07c3cc26bd3d01e93e511d23f6dac94f818c`, [CI run 49151764365](https://github.com/Arungharami/SecureAI-Lab/actions/runs/49151764365). Actual logs report 92 unit tests, 103 end-to-end tests and zero vulnerabilities. All three check jobs passed. Local baseline validation independently passed typecheck, lint, build and 103 end-to-end tests. Next build reported 68 generated entries; this is a build count, not a claim that every entry is a distinct application page.
+
+Current verified release (2026-12-13, local, Windows/Node 26.4): typecheck and lint clean; 100 unit tests in 8 files pass; the reliability sequence passes (three runs × 100); the production build generates 69 entries (the readiness route is new); 107 Playwright tests pass (desktop, mobile, and axe WCAG 2.1 AA on 14 pages in light and dark); `npm audit --omit=dev --audit-level=high` reports 0 vulnerabilities. On `d758696`: CI run 49398896689 passed all three jobs (107 e2e on Node 24); preview `dpl_FFaEj2TpPxM4S56HRcCmXwWDntpA` reached READY, and 107/107 Playwright tests passed against it. A follow-up commit fixes the mobile header overflow found in live review (113 local e2e tests). Production still serves the baseline. CI and preview evidence is in the [deployment report](VERCEL-DEPLOYMENT-REPORT.md) and the [session handoff](SESSION-HANDOFF.md). See [Testing](TESTING.md), [deployment evidence](VERCEL-DEPLOYMENT-REPORT.md), [limitations](KNOWN-LIMITATIONS.md) and [production checklist](PRODUCTION-READINESS.md) for current evidence and remaining gates.
+
+No real student records, private communications, credentials, automatic grading, automatic report delivery or arbitrary code execution are part of this release.
