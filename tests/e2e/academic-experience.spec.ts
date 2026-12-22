@@ -10,16 +10,16 @@ test("home identifies course and independent academic team", async ({ page }) =>
 
 test("student flashcards and milestones persist across reload", async ({ page }) => {
   await page.goto("/student/modules");
-  const module = page.locator("#foundations");
-  await module.locator("summary").click();
-  await module.getByRole("button", { name: "Reveal answer" }).click();
-  await module.getByRole("button", { name: "Remembered" }).click();
-  await expect(module.getByText("Next review (UTC):", { exact: false })).toBeVisible();
-  await module.getByRole("checkbox", { name: "Mark personal milestone complete" }).check();
+  const moduleCard = page.locator("#foundations");
+  await moduleCard.locator("summary").click();
+  await moduleCard.getByRole("button", { name: "Reveal answer" }).click();
+  await moduleCard.getByRole("button", { name: "Remembered" }).click();
+  await expect(moduleCard.getByText("Next review (UTC):", { exact: false })).toBeVisible();
+  await moduleCard.getByRole("checkbox", { name: "Mark personal milestone complete" }).check();
   await page.reload();
-  await module.locator("summary").click();
-  await expect(module.getByRole("checkbox", { name: "Mark personal milestone complete" })).toBeChecked();
-  await expect(module.getByText("Next review (UTC):", { exact: false })).toBeVisible();
+  await moduleCard.locator("summary").click();
+  await expect(moduleCard.getByRole("checkbox", { name: "Mark personal milestone complete" })).toBeChecked();
+  await expect(moduleCard.getByText("Next review (UTC):", { exact: false })).toBeVisible();
 });
 
 for (const mode of ["lectures", "assignments", "assessments"]) {
