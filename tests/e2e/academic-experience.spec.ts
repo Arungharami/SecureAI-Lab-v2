@@ -25,7 +25,7 @@ test("student flashcards and milestones persist across reload", async ({ page })
 for (const mode of ["lectures", "assignments", "assessments"]) {
   test("faculty " + mode + " supports module selection and draft review", async ({ page }) => {
     await page.goto("/professor/" + mode);
-    await page.getByLabel("Proposed module").selectOption("2");
+    await page.getByLabel("Proposed module", { exact: true }).selectOption("2");
     await expect(page.getByLabel("Draft content")).not.toBeEmpty();
     await page.getByRole("checkbox").first().check();
     await expect(page.getByText("1 of 4 reviewed")).toBeVisible();
