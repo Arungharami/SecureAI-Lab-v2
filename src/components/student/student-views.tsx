@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowRight, Brain, FlaskConical, Milestone, Plus, Trash } from "lucide-react";
+import { ArrowRight, BookOpen, Brain, ClipboardList, ExternalLink, FlaskConical, LifeBuoy, Milestone, Plus, Trash } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import { ModuleStudyKit } from "./module-study-kit";
@@ -16,6 +16,8 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { NativeSelect } from "@/components/ui/native-select";
 import { CURRICULUM_STATUS, MODULES } from "@/content/curriculum";
+import { COURSE } from "@/content/course-identity";
+import { STUDY_RESOURCES } from "@/content/study-resources";
 import { LABS } from "@/content/labs";
 import { newId } from "@/lib/local-store";
 import { studentStore, useStudentState } from "@/lib/student/store";
@@ -46,24 +48,58 @@ export function StudentDashboard() {
   const correct = Object.values(s.quiz).filter((q) => q.correct).length;
   const labsDone = FUNCTIONAL_LABS.filter((l) => s.labs[l]?.completedAt).length;
   const msDone = MODULES.filter(m => s.weeklyMilestones?.[m.slug]).length;
-  // Suggest the first module with an unanswered or incorrect check.
-  const next = MODULES.find((m) => m.knowledgeChecks.some((c) => !s.quiz[c.id]?.correct)) ?? MODULES[0];
+  const next = MODULES.find((m) => !s.weeklyMilestones?.[m.slug] || m.knowledgeChecks.some((c) => !s.quiz[c.id]?.correct));
+  const milestonePct = Math.round(msDone * 100 / MODULES.length);
 
   return (
     <div className="space-y-6">
-      <Notice title={CURRICULUM_STATUS}>
-        Module content is a proposal for discussion with the professor. Official objectives, deadlines and requirements are in the syllabus and Canvas.
-      </Notice>
+      <section aria-label="Course information" className="overflow-hidden rounded-xl border border-[#003366] bg-[#003366] text-white shadow-sm">
+        <div className="grid gap-6 border-t-4 border-[#cc0000] p-5 sm:p-7 lg:grid-cols-[minmax(0,1fr)_minmax(0,15rem)] lg:items-center">
+          <div className="space-y-2">
+            <p className="text-sm font-medium text-blue-100">{COURSE.codes} · {COURSE.semester}</p>
+            <h2 className="text-2xl font-semibold tracking-tight text-balance sm:text-3xl">{COURSE.title}</h2>
+            <p className="text-sm text-blue-100">{COURSE.university} · {COURSE.department}</p>
+            <p className="text-sm">Course instructor: <a href={COURSE.instructor.url} className="font-semibold underline underline-offset-4">{COURSE.instructor.name}</a></p>
+          </div>
+          <div className="space-y-3 rounded-lg border border-white/30 bg-white/10 p-4">
+            <p className="text-sm font-semibold">Official coursework</p>
+            <p className="text-sm text-blue-100">Check Canvas for the syllabus, announcements, deadlines and grades.</p>
+            <a href={COURSE.canvas} className="inline-flex min-h-10 items-center gap-2 rounded-md bg-white px-3 py-2 text-sm font-semibold text-[#003366] hover:bg-blue-100 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Official Canvas <ExternalLink className="size-4" aria-hidden /></a>
+          </div>
+        </div>
+      </section>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <Notice title={CURRICULUM_STATUS} className="flex-1">This learning plan complements the official syllabus; it does not replace it.</Notice>
+        <PathwayToggle />
+      </div>
+      <section aria-label="Course shortcuts" className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {[
+          { href: "/student/modules", label: "Course modules", detail: "Explore the 16-module roadmap", icon: BookOpen },
+          { href: "/student/assignments", label: "Practice assignments", detail: "Plan ungraded homework", icon: ClipboardList },
+          { href: "/student/practice", label: "Knowledge checks", detail: "Review concepts and feedback", icon: Brain },
+          { href: "/student/resources", label: "Learning resources", detail: "References and responsible AI", icon: LifeBuoy },
+        ].map(({ href, label, detail, icon: Icon }) => (
+          <Link key={href} href={href} className="flex min-w-0 items-start gap-3 rounded-lg border bg-card p-4 transition-colors hover:border-brand focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand">
+            <Icon className="mt-0.5 size-5 shrink-0 text-brand" aria-hidden />
+            <div className="min-w-0"><p className="font-semibold">{label}</p><p className="mt-1 text-xs text-muted-foreground">{detail}</p></div>
+          </Link>
+        ))}
+      </section>
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Knowledge checks" value={`${correct} / ${ALL_CHECKS.length}`} hint={`${answered} attempted`} icon={Brain} tone="brand" />
         <StatCard label="Labs completed" value={`${labsDone} / ${FUNCTIONAL_LABS.length}`} hint="Functional labs" icon={FlaskConical} />
         <StatCard label="Weekly milestones" value={`${msDone} / ${MODULES.length}`} icon={Milestone} />
         <StatCard label="Pathway" value={s.pathway === "graduate" ? "Graduate" : "Undergraduate"} hint="Proposed, pending approval" />
       </div>
+      <section aria-label="Personal milestone progress" className="rounded-xl border bg-card p-4 sm:p-5">
+        <div className="mb-2 flex flex-wrap items-baseline justify-between gap-2"><h2 className="font-semibold">Personal milestone progress</h2><span className="text-sm tabular-nums text-muted-foreground">{msDone} of {MODULES.length} · {milestonePct}%</span></div>
+        <div className="h-2.5 overflow-hidden rounded-full bg-muted" role="progressbar" aria-label="Weekly practice milestones" aria-valuenow={milestonePct} aria-valuemin={0} aria-valuemax={100}><div className="h-full rounded-full bg-brand" style={{ width: `${milestonePct}%` }} /></div>
+        <p className="mt-2 text-xs text-muted-foreground">Saved in this browser. This is not an academic grade.</p>
+      </section>
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
-        <Card>
+        {next ? <Card>
           <CardHeader>
-            <CardDescription>Suggested next module</CardDescription>
+            <CardDescription>Continue learning</CardDescription>
             <CardTitle>
               Module {String(next.number).padStart(2, "0")}: {next.title}
             </CardTitle>
@@ -99,7 +135,7 @@ export function StudentDashboard() {
               )}
             </div>
           </CardContent>
-        </Card>
+        </Card> : <Card><CardHeader><CardTitle>Roadmap complete</CardTitle><CardDescription>All personal milestones and knowledge checks are complete.</CardDescription></CardHeader><CardContent><Button asChild><Link href="/student/modules">Review course modules</Link></Button></CardContent></Card>}
         <Card>
           <CardHeader>
             <CardTitle>Your responsibilities</CardTitle>
@@ -117,6 +153,70 @@ export function StudentDashboard() {
           </CardContent>
         </Card>
       </div>
+    </div>
+  );
+}
+
+export function StudentAssignmentsView() {
+  const [s] = useStudentState();
+  const [filter, setFilter] = useState<"all" | "open" | "completed">("all");
+  if (!s) return <LoadingState label="Loading practice planner…" />;
+  const completed = MODULES.filter((m) => s.weeklyMilestones?.[m.slug]).length;
+  const visible = MODULES.filter((m) => filter === "all" || (filter === "completed" ? !!s.weeklyMilestones?.[m.slug] : !s.weeklyMilestones?.[m.slug]));
+  return (
+    <div className="space-y-6">
+      <Card className="border-t-4 border-t-[#cc0000]">
+        <CardHeader>
+          <CardTitle>Official assignments</CardTitle>
+          <CardDescription>Use Canvas to view official instructions, due dates, submission status and grades. No graded work is submitted or stored here.</CardDescription>
+        </CardHeader>
+        <CardContent><Button asChild><a href={COURSE.canvas}>Official Canvas <ExternalLink aria-hidden /></a></Button></CardContent>
+      </Card>
+      <Notice title="Optional homework practice (ungraded)">These module activities are suggested learning exercises, not professor-assigned work. Completion is stored only in this browser.</Notice>
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div><h2 className="text-lg font-semibold">Personal practice planner</h2><p className="text-sm text-muted-foreground">{completed} of {MODULES.length} milestones complete</p></div>
+        <div className="flex flex-wrap items-end gap-3">
+          <PathwayToggle />
+          <div className="space-y-1">
+            <Label htmlFor="practice-filter">Filter milestones</Label>
+            <NativeSelect id="practice-filter" value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)}>
+              <option value="all">All modules</option><option value="open">To do</option><option value="completed">Completed</option>
+            </NativeSelect>
+          </div>
+        </div>
+      </div>
+      {visible.length === 0 ? <p className="rounded-lg border bg-card p-5 text-sm text-muted-foreground">No modules match this filter.</p> : (
+        <ol className="grid gap-4 xl:grid-cols-2">
+          {visible.map((m) => (
+            <li key={m.slug}>
+              <Card className="h-full">
+                <CardHeader>
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <CardDescription>Module {String(m.number).padStart(2, "0")}</CardDescription>
+                    <ToneBadge tone={s.weeklyMilestones?.[m.slug] ? "success" : "neutral"}>{s.weeklyMilestones?.[m.slug] ? "Complete" : "To do"}</ToneBadge>
+                  </div>
+                  <CardTitle>{m.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-4">
+                  <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">{m.exercises.map((exercise) => <li key={exercise}>{exercise}</li>)}</ul>
+                  {s.pathway === "graduate" && <p className="rounded-md border bg-muted/40 p-3 text-sm"><strong>Graduate extension:</strong> {m.graduateExtension}</p>}
+                  <div className="space-y-3 rounded-lg border bg-muted/30 p-3">
+                    <p className="text-sm"><strong>Milestone:</strong> {STUDY_RESOURCES[m.number - 1].milestone}</p>
+                    <label className="flex min-h-10 cursor-pointer items-center gap-2 text-sm">
+                      <input type="checkbox" className="size-4 shrink-0 accent-[#003366] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand" aria-label={`Complete module ${m.number} practice milestone`} checked={!!s.weeklyMilestones?.[m.slug]} onChange={(e) => { const checked = e.target.checked; studentStore.set((x) => ({ ...x, weeklyMilestones: { ...x.weeklyMilestones, [m.slug]: checked } })); }} />
+                      Mark personal milestone complete
+                    </label>
+                  </div>
+                  <div className="flex flex-wrap gap-2">
+                    <Button asChild size="sm" variant="outline"><Link href={`/student/modules#${m.slug}`}>Open module</Link></Button>
+                    <Button asChild size="sm" variant="outline"><Link href={`/student/practice?module=${m.number}`}>Practice quiz</Link></Button>
+                  </div>
+                </CardContent>
+              </Card>
+            </li>
+          ))}
+        </ol>
+      )}
     </div>
   );
 }

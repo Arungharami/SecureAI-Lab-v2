@@ -53,3 +53,30 @@ test("planned RAG lab offers a transparent conceptual review", async ({ page }) 
   await page.getByRole("button", { name: "Reset design review" }).click();
   await expect(page.getByText("Without proposed control", { exact: true })).toBeVisible();
 });
+
+test("workspace navigation shows only the requested TA and professor links", async ({ page }) => {
+  await page.goto("/student");
+  const nav = page.locator('aside[data-slot="sidebar"]').getByRole("navigation", { name: "Workspace" });
+  const links = async (start: string) => nav.locator(`a[href^="${start}"]`).evaluateAll((nodes) => nodes.map((n) => n.getAttribute("href")));
+  expect(await links("/ta")).toEqual(["/ta/readiness", "/ta/lab-preparation", "/ta/grading", "/ta/student-support", "/ta/calendar", "/ta/resources"]);
+  expect(await links("/professor")).toEqual(["/professor", "/professor/planning", "/professor/tasks", "/professor/lectures", "/professor/assignments"]);
+  await expect(nav.getByRole("link", { name: "Calendar & tasks" })).toBeVisible();
+});
+
+test("student practice planner connects course progress and Canvas", async ({ page }) => {
+  await page.goto("/student");
+  const main = page.getByRole("main");
+  await expect(main.getByRole("link", { name: "Official Canvas" })).toHaveAttribute("href", "https://canvas.fau.edu/");
+  await main.getByRole("link", { name: /Practice assignments/ }).click();
+  await expect(main.getByText("Official assignments", { exact: true })).toBeVisible();
+  const milestone = main.getByRole("checkbox", { name: "Complete module 1 practice milestone", exact: true });
+  await milestone.check();
+  await main.getByLabel("Filter milestones").selectOption("completed");
+  await expect(main.getByRole("checkbox")).toHaveCount(1);
+  await page.reload();
+  await expect(milestone).toBeChecked();
+  await main.getByLabel("Filter milestones").selectOption("open");
+  await expect(milestone).toHaveCount(0);
+  await page.goto("/student");
+  await expect(page.getByRole("progressbar", { name: "Weekly practice milestones" })).toHaveAttribute("aria-valuenow", "6");
+});
