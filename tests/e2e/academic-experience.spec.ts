@@ -1,0 +1,49 @@
+import { expect, test } from "@playwright/test";
+
+test("home identifies course and independent academic team", async ({ page }) => {
+  await page.goto("/");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Security EG with Generative AI");
+  await expect(page.getByRole("link", { name: "Dr. Ionut Cardei" })).toHaveAttribute("href", "https://professor-ionut-cardei.vercel.app/");
+  await expect(page.getByRole("link", { name: "Official Canvas" }).first()).toHaveAttribute("href", "https://canvas.fau.edu/");
+  await expect(page.getByText("Independent educational prototype — pending academic approval.", { exact: false }).first()).toBeVisible();
+});
+
+test("student flashcards and milestones persist across reload", async ({ page }) => {
+  await page.goto("/student/modules");
+  const module = page.locator("#foundations");
+  await module.locator("summary").click();
+  await module.getByRole("button", { name: "Reveal answer" }).click();
+  await module.getByRole("button", { name: "Remembered" }).click();
+  await expect(module.getByText("Next review (UTC):", { exact: false })).toBeVisible();
+  await module.getByRole("checkbox", { name: "Mark personal milestone complete" }).check();
+  await page.reload();
+  await module.locator("summary").click();
+  await expect(module.getByRole("checkbox", { name: "Mark personal milestone complete" })).toBeChecked();
+  await expect(module.getByText("Next review (UTC):", { exact: false })).toBeVisible();
+});
+
+for (const mode of ["lectures", "assignments", "assessments"]) {
+  test("faculty " + mode + " supports module selection and draft review", async ({ page }) => {
+    await page.goto("/professor/" + mode);
+    await page.getByLabel("Proposed module").selectOption("2");
+    await expect(page.getByLabel("Draft content")).not.toBeEmpty();
+    await page.getByRole("checkbox").first().check();
+    await expect(page.getByText("1 of 4 reviewed")).toBeVisible();
+    await expect(page.getByRole("button", { name: "Export draft" })).toBeEnabled();
+  });
+}
+
+test("TA suggestions are explicitly constrained by allocation", async ({ page }) => {
+  await page.goto("/ta");
+  await expect(page.getByText("Weekly workload planner", { exact: true })).toBeVisible();
+  await expect(page.getByText("Proposed allocation by category", { exact: true })).toBeVisible();
+});
+
+test("planned RAG lab offers a transparent conceptual review", async ({ page }) => {
+  await page.goto("/labs/rag-security");
+  await expect(page.getByText("Not implemented in v1.0.0")).toBeVisible();
+  await page.getByRole("checkbox", { name: "Enforce document access and evidence checks" }).check();
+  await expect(page.getByText("With proposed control", { exact: true })).toBeVisible();
+  await page.getByRole("button", { name: "Reset design review" }).click();
+  await expect(page.getByText("Without proposed control", { exact: true })).toBeVisible();
+});

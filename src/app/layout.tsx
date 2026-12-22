@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { CommandPaletteProvider } from "@/components/layout/command-palette";
 import { THEME_INIT_SCRIPT } from "@/components/layout/theme";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { COURSE } from "@/content/course-identity";
 import "./globals.css";
 
 const sans = Geist({ variable: "--font-sans-face", subsets: ["latin"] });
@@ -10,7 +11,7 @@ const mono = Geist_Mono({ variable: "--font-mono-face", subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: {
-    default: "SecureAI Lab — Learn. Engineer. Defend. Innovate.",
+    default: `SecureAI Lab — ${COURSE.codes} · ${COURSE.semester}`,
     template: "%s · SecureAI Lab",
   },
   description:

@@ -68,9 +68,9 @@ export const ROUTES: RouteEntry[] = [
   { href: "/professor/approvals", title: "Approvals", section: "professor", status: "demo", icon: "Stamp", description: "Approval lifecycle for materials and decisions." },
   { href: "/professor/rubrics", title: "Rubric builder", section: "professor", status: "demo", icon: "Table", description: "Build rubrics and export them as Markdown." },
   { href: "/professor/reports", title: "TA reports", section: "professor", status: "demo", icon: "FileChartColumn", description: "Weekly report viewer." },
-  { href: "/professor/lectures", title: "Lectures", section: "professor", status: "planned", icon: "Presentation", description: "Weekly lecture organizer." },
-  { href: "/professor/assignments", title: "Assignments", section: "professor", status: "planned", icon: "ClipboardList", description: "Assignment planning." },
-  { href: "/professor/assessments", title: "Assessments", section: "professor", status: "planned", icon: "FileCheck", description: "Assessment design support." },
+  { href: "/professor/lectures", title: "Lectures", section: "professor", status: "demo", icon: "Presentation", description: "Weekly lecture organizer." },
+  { href: "/professor/assignments", title: "Assignments", section: "professor", status: "demo", icon: "ClipboardList", description: "Assignment planning." },
+  { href: "/professor/assessments", title: "Assessments", section: "professor", status: "demo", icon: "FileCheck", description: "Assessment design support." },
   { href: "/professor/ai-copilot", title: "Professor Copilot", section: "professor", status: "demo", icon: "Sparkles", description: "Lesson and assessment drafting assistant (simulated offline mode)." },
 
   // Student Learning Operating System

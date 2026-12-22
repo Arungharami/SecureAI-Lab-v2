@@ -7,7 +7,7 @@ test("mobile navigation opens and navigates", async ({ page }) => {
   await expect(page).toHaveURL(/\/ta\/tasks$/);
 });
 
-for (const path of ["/", "/ta", "/ta/readiness", "/labs/prompt-injection", "/analytics", "/settings"]) {
+for (const path of ["/", "/ta", "/ta/readiness", "/student/modules", "/professor/lectures", "/labs/rag-security", "/labs/prompt-injection", "/analytics", "/settings"]) {
   test(`${path} has no horizontal overflow`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("networkidle");

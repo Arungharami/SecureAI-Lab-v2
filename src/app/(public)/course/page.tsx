@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { PublicPage, Section } from "@/components/common/public-page";
+import { COURSE } from "@/content/course-identity";
+import { CourseTeam } from "@/components/common/course-team";
 import { Notice } from "@/components/common/states";
 import { CURRICULUM_STATUS, MODULES } from "@/content/curriculum";
 
@@ -14,13 +16,10 @@ export default function Page() {
         page does not state official dates, examinations, textbooks or grading weights.
       </Notice>
       <Section title="Course">
-        <ul>
-          <li>
-            <strong>CAI 4742</strong> (undergraduate) and <strong>COT 5930</strong> (graduate): Security Engineering with Generative AI
-          </li>
-          <li>Florida Atlantic University, Spring 2027</li>
-          <li>Instructor: Dr. Ionut Cardei · Teaching assistant: Arun Kumar Gharami</li>
-        </ul>
+        <p><strong>{COURSE.codes} — {COURSE.title}</strong></p>
+        <p>{COURSE.semester} · {COURSE.university}<br />{COURSE.college}<br />{COURSE.department}</p>
+        <CourseTeam />
+        <p><a href={COURSE.canvas}>Official Canvas</a> · {COURSE.disclaimer}</p>
       </Section>
       <Section title="What this platform adds">
         <p>

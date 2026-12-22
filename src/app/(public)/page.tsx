@@ -1,177 +1,99 @@
-import { ArrowRight, Bot, CodeXml, FileText, FlaskConical, GraduationCap, Lock, ShieldCheck, ShieldExclamationPoint, Sparkles, Timer, Users } from "lucide-react";
+import { ArrowRight, Bot, CodeXml, FlaskConical, GraduationCap, ShieldCheck, ShieldExclamationPoint, Timer, Users, BookOpen, Microscope } from "lucide-react";
 import Link from "next/link";
-import { LogoMark } from "@/components/brand/logo";
-import { StatusBadge } from "@/components/layout/status-badge";
+import { CourseTeam } from "@/components/common/course-team";
 import { Button } from "@/components/ui/button";
-import { ROUTES } from "@/content/routes";
+import { COURSE } from "@/content/course-identity";
+import { MODULES } from "@/content/curriculum";
 
-const ENVIRONMENTS = [
-  { icon: Timer, title: "Teaching Assistant OS", href: "/ta", text: "Tasks, a 10-hour weekly tracker with timer and corrections, lab readiness and reviewed weekly reports.", status: "functional" as const },
-  { icon: GraduationCap, title: "Professor OS", href: "/professor", text: "Delegation, approval lifecycle, responsibility matrix and rubric builder, clearly marked as a demonstration.", status: "demo" as const },
-  { icon: Users, title: "Student Learning OS", href: "/student", text: "A 16-module proposed roadmap, pathways, practice quizzes and milestone tracking.", status: "demo" as const },
-  { icon: FlaskConical, title: "Security Laboratory", href: "/labs", text: "Deterministic, browser-only labs for secure coding, prompt injection and agent permissions.", status: "functional" as const },
-  { icon: Sparkles, title: "AI Assistants", href: "/student/tutor", text: "Professor Copilot, TA Copilot and a Socratic tutor with guardrails, citations and an offline mode.", status: "demo" as const },
-  { icon: ShieldCheck, title: "Governance & QA", href: "/security", text: "Threat model, approval register, privacy boundaries and automated tests.", status: "functional" as const },
+const ROLES = [
+  { icon: GraduationCap, title: "Professor", href: "/professor", text: "Plan lessons, delegate tasks, review proposals and design assessments.", action: "Open faculty workspace" },
+  { icon: Timer, title: "Teaching Assistant", href: "/ta", text: "Prioritize responsibilities, manage the 10-hour allocation and prepare weekly reports.", action: "Open TA command center" },
+  { icon: Users, title: "Student", href: "/student", text: "Learn at your own pace with a proposed curriculum, active recall, practice and labs.", action: "Open learning dashboard" },
 ];
 
 const LABS = [
-  { icon: CodeXml, title: "Secure Coding", href: "/labs/secure-coding", text: "SQL injection, XSS, path traversal and validation: unsafe versus improved, with test results." },
-  { icon: ShieldExclamationPoint, title: "Prompt Injection Defense", href: "/labs/prompt-injection", text: "Toggle five layered defenses and measure attack success across six synthetic scenarios." },
-  { icon: Bot, title: "AI Agent Security", href: "/labs/agent-security", text: "Tool permissions, approvals and audit trails, from overprivileged to least privilege." },
+  { icon: CodeXml, title: "Secure Coding", href: "/labs/secure-coding", text: "Compare unsafe and improved implementations with deterministic tests." },
+  { icon: ShieldExclamationPoint, title: "Prompt Injection Defense", href: "/labs/prompt-injection", text: "Evaluate layered defenses across synthetic scenarios." },
+  { icon: Bot, title: "AI Agent Security", href: "/labs/agent-security", text: "Explore least privilege, approvals and tool boundaries." },
 ];
 
 export default function Home() {
-  const counts = {
-    functional: ROUTES.filter((r) => r.status === "functional").length,
-    demo: ROUTES.filter((r) => r.status === "demo").length,
-    planned: ROUTES.filter((r) => r.status === "planned").length,
-  };
   return (
     <>
-      <section className="relative overflow-hidden border-b">
-        <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black_30%,transparent_75%)]" aria-hidden />
-        <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1.3fr_1fr] lg:items-center">
-          <div className="space-y-6">
-            <p className="inline-flex items-center gap-2 rounded-full border bg-background px-3 py-1 text-xs font-medium text-muted-foreground">
-              <span className="size-1.5 rounded-full bg-brand" aria-hidden />
-              Independent course-support prototype · CAI 4742 / COT 5930
-            </p>
-            <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-              Learn. Engineer. <span className="text-brand">Defend.</span> Innovate.
-            </h1>
-            <p className="max-w-xl text-lg text-muted-foreground text-pretty">
-              SecureAI Lab supports a course on security engineering with generative AI: a working command center for the teaching
-              assistant, a proposed curriculum for students, and safe, deterministic security laboratories that run entirely in your browser.
-            </p>
+      <section className="border-b border-[#003366] bg-[#003366] text-white">
+        <div className="mx-auto grid max-w-6xl gap-9 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-[1.4fr_1fr] lg:items-center">
+          <div className="min-w-0 space-y-5">
+            <p className="text-sm font-medium text-[#d9ecff]">{COURSE.university} · {COURSE.semester}</p>
+            <div className="h-1 w-14 rounded bg-[#cc0000]" aria-hidden />
+            <p className="text-base font-semibold tracking-wide text-[#d9ecff]">{COURSE.codes}</p>
+            <h1 className="max-w-2xl text-4xl font-semibold leading-tight tracking-tight text-balance sm:text-5xl lg:text-6xl">{COURSE.title}</h1>
+            <p className="max-w-xl text-base leading-relaxed text-[#d9ecff] sm:text-lg">SecureAI Lab brings responsible generative AI, security engineering and hands-on education together in one independent course-support environment.</p>
+            <p className="text-sm leading-relaxed text-[#d9ecff]">{COURSE.college}<br />{COURSE.department}</p>
             <div className="flex flex-wrap gap-3">
-              <Button asChild size="lg">
-                <Link href="/ta">
-                  Open the TA command center <ArrowRight aria-hidden />
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <Link href="/labs">Explore the labs</Link>
-              </Button>
-              <Button asChild size="lg" variant="ghost">
-                <Link href="/demo">Guided demo</Link>
-              </Button>
+              <Link className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-white px-4 py-2.5 text-sm font-semibold text-[#003366] transition-colors hover:bg-[#d9ecff] focus-visible:outline-white" href="/student">Start learning <ArrowRight className="size-4" aria-hidden /></Link>
+              <a className="inline-flex min-h-11 items-center rounded-lg border border-white px-4 py-2.5 text-sm font-medium text-white underline underline-offset-4 hover:bg-white/10 focus-visible:outline-white" href={COURSE.canvas}>Official Canvas</a>
             </div>
-            <p className="text-xs text-muted-foreground">
-              Not an official Florida Atlantic University platform. Canvas remains authoritative for course materials, submissions and grades. All demo data is synthetic.
-            </p>
           </div>
-          <div className="rounded-2xl border bg-card p-6 shadow-sm">
-            <div className="flex items-center gap-3 border-b pb-4">
-              <LogoMark className="size-10" />
-              <div>
-                <p className="font-semibold">Release v1.0.0 status</p>
-                <p className="text-xs text-muted-foreground">Counted from the route registry, not estimated</p>
-              </div>
-            </div>
-            <dl className="grid grid-cols-3 gap-3 py-4 text-center">
-              <div>
-                <dt className="text-xs text-muted-foreground">Functional</dt>
-                <dd className="text-2xl font-semibold tabular-nums text-success">{counts.functional}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-muted-foreground">Demo data</dt>
-                <dd className="text-2xl font-semibold tabular-nums text-info">{counts.demo}</dd>
-              </div>
-              <div>
-                <dt className="text-xs text-muted-foreground">Planned</dt>
-                <dd className="text-2xl font-semibold tabular-nums text-warning">{counts.planned}</dd>
-              </div>
-            </dl>
-            <ul className="space-y-2 border-t pt-4 text-sm">
-              <li className="flex items-center gap-2">
-                <Lock className="size-4 text-brand" aria-hidden /> TA data stays in your browser
-              </li>
-              <li className="flex items-center gap-2">
-                <ShieldCheck className="size-4 text-brand" aria-hidden /> No student records collected
-              </li>
-              <li className="flex items-center gap-2">
-                <FileText className="size-4 text-brand" aria-hidden /> Nothing is sent or published automatically
-              </li>
-            </ul>
+          <div className="space-y-3">
+            <CourseTeam />
+            <p className="text-xs leading-relaxed text-[#d9ecff]">{COURSE.disclaimer}</p>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="envs">
-        <div className="mb-8 max-w-2xl">
-          <h2 id="envs" className="text-2xl font-semibold tracking-tight">
-            One workspace, clear responsibilities
-          </h2>
-          <p className="mt-2 text-muted-foreground">
-            The professor holds academic authority, the TA works within assigned duties, and students own their learning. Each environment reflects that.
-          </p>
-        </div>
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {ENVIRONMENTS.map((e) => (
-            <li key={e.title}>
-              <Link href={e.href} className="group flex h-full flex-col rounded-xl border bg-card p-5 transition-colors hover:border-brand/50">
-                <div className="mb-3 flex items-center justify-between">
-                  <span className="grid size-9 place-items-center rounded-lg bg-accent text-accent-foreground">
-                    <e.icon className="size-4" aria-hidden />
-                  </span>
-                  <StatusBadge status={e.status} />
-                </div>
-                <h3 className="font-medium">{e.title}</h3>
-                <p className="mt-1 flex-1 text-sm text-muted-foreground">{e.text}</p>
-                <span className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-brand">
-                  Open <ArrowRight className="size-3.5 transition-transform group-hover:translate-x-0.5" aria-hidden />
-                </span>
-              </Link>
-            </li>
+      <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14" aria-labelledby="workspaces">
+        <h2 id="workspaces" className="text-2xl font-semibold tracking-tight sm:text-3xl">Choose your workspace</h2>
+        <p className="mt-2 max-w-2xl text-muted-foreground">Distinct responsibilities, shared learning objectives. Faculty decisions remain with the instructor.</p>
+        <div className="mt-6 grid gap-4 md:grid-cols-3">
+          {ROLES.map((role) => (
+            <Link key={role.href} href={role.href} className="group flex flex-col rounded-xl border border-t-4 border-t-brand bg-card p-5 shadow-sm transition-colors hover:border-brand">
+              <role.icon className="mb-4 size-6 text-brand" aria-hidden />
+              <h3 className="text-lg font-semibold">{role.title}</h3>
+              <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">{role.text}</p>
+              <span className="mt-5 flex items-center gap-2 text-sm font-semibold text-brand">{role.action} <ArrowRight className="size-4" aria-hidden /></span>
+            </Link>
           ))}
-        </ul>
+        </div>
       </section>
 
       <section className="border-y bg-muted/40" aria-labelledby="labs">
-        <div className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-          <div className="mb-8 flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <h2 id="labs" className="text-2xl font-semibold tracking-tight">
-                Three working laboratories
-              </h2>
-              <p className="mt-2 max-w-2xl text-muted-foreground">
-                Every lab is a deterministic simulation with synthetic inputs. Nothing is executed, scanned or sent anywhere.
-              </p>
-            </div>
-            <Button asChild variant="outline">
-              <Link href="/labs">All ten labs</Link>
-            </Button>
+        <div className="mx-auto max-w-6xl px-4 py-10 sm:px-6 sm:py-14">
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div><h2 id="labs" className="text-2xl font-semibold tracking-tight">Interactive security laboratories</h2><p className="mt-2 text-muted-foreground">Three working simulations. All inputs are synthetic and browser-only.</p></div>
+            <Button asChild variant="outline"><Link href="/labs"><FlaskConical aria-hidden /> All ten labs</Link></Button>
           </div>
-          <ul className="grid gap-4 md:grid-cols-3">
-            {LABS.map((l) => (
-              <li key={l.title}>
-                <Link href={l.href} className="flex h-full flex-col rounded-xl border bg-card p-5 transition-colors hover:border-brand/50">
-                  <l.icon className="mb-3 size-5 text-brand" aria-hidden />
-                  <h3 className="font-medium">{l.title}</h3>
-                  <p className="mt-1 text-sm text-muted-foreground">{l.text}</p>
-                </Link>
-              </li>
+          <div className="mt-6 grid gap-4 md:grid-cols-3">
+            {LABS.map((lab) => (
+              <Link key={lab.href} href={lab.href} className="group rounded-xl border bg-card p-5 transition-colors hover:border-brand">
+                <div className="mb-4 flex items-center justify-between rounded-lg bg-accent p-4 text-accent-foreground"><lab.icon className="size-7" aria-hidden /><ArrowRight className="size-4" aria-hidden /></div>
+                <h3 className="font-semibold">{lab.title}</h3><p className="mt-2 text-sm text-muted-foreground">{lab.text}</p>
+              </Link>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6" aria-labelledby="principles">
-        <h2 id="principles" className="mb-8 text-2xl font-semibold tracking-tight">
-          Built on explicit boundaries
-        </h2>
-        <dl className="grid gap-6 md:grid-cols-3">
-          {[
-            ["Proposals, not policy", "The 16-module roadmap, pathways and responsibility matrix are labeled Pending Professor Approval. No official dates, grading rules or textbooks are invented."],
-            ["Humans decide", "The app never grades students, never writes to Canvas and never sends reports or email. Weekly reports require explicit TA review before export."],
-            ["Honest status", "Every page shows whether it is functional, demo-only or planned. Planned features say so instead of pretending to work."],
-          ].map(([t, d]) => (
-            <div key={t} className="border-l-2 border-brand pl-4">
-              <dt className="font-medium">{t}</dt>
-              <dd className="mt-1 text-sm text-muted-foreground">{d}</dd>
-            </div>
-          ))}
-        </dl>
+      <section className="mx-auto grid max-w-6xl gap-5 px-4 py-10 sm:px-6 sm:py-14 lg:grid-cols-2" aria-label="Curriculum and research">
+        <article className="rounded-xl border bg-card p-6">
+          <BookOpen className="mb-4 size-6 text-brand" aria-hidden />
+          <h2 className="text-xl font-semibold">{MODULES.length}-module learning journey</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Proposed, pending professor approval. Undergraduate foundations and graduate research extensions.</p>
+          <ol className="my-5 space-y-2 text-sm">{[MODULES[0], MODULES[3], MODULES[8], MODULES[14]].map((m) => <li key={m.slug} className="flex items-start gap-3"><span className="min-w-7 font-mono text-xs text-brand">{String(m.number).padStart(2,"0")}</span><span>{m.title}</span></li>)}</ol>
+          <Link href="/student/modules" className="font-medium text-brand underline underline-offset-4">Explore the modules</Link>
+        </article>
+        <article className="rounded-xl border bg-card p-6">
+          <Microscope className="mb-4 size-6 text-brand" aria-hidden />
+          <h2 className="text-xl font-semibold">Research & educational innovation</h2>
+          <p className="mt-2 text-sm text-muted-foreground">Explore security literature, reproducible experiments and evidence-based evaluation.</p>
+          <ul className="my-5 space-y-2 text-sm"><li>OWASP, NIST and MITRE reference library</li><li>Experiment design and reproducibility</li><li>Responsible AI and capstone planning</li><li>Evidence, limitations and research ethics</li></ul>
+          <Link href="/research" className="font-medium text-brand underline underline-offset-4">Open research center</Link>
+        </article>
+      </section>
+      <section className="border-t bg-muted/40" aria-labelledby="governance">
+        <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-8 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-3xl"><h2 id="governance" className="flex items-center gap-2 text-lg font-semibold"><ShieldCheck className="size-5 text-brand" aria-hidden /> Academic integrity, privacy & governance</h2><p className="mt-2 text-sm text-muted-foreground">No student records are collected. No grades, reports or approvals are sent automatically. Private workspaces remain disabled.</p></div>
+          <div className="flex flex-wrap gap-2"><Button asChild variant="outline"><Link href="/security">Security</Link></Button><Button asChild variant="outline"><Link href="/privacy">Privacy</Link></Button></div>
+        </div>
       </section>
     </>
   );

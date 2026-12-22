@@ -11,7 +11,7 @@ export const metadata: Metadata = { title: "Laboratories" };
 export default function Page() {
   return (
     <>
-      <PageHeader href="/labs" description="Browser-based, deterministic security laboratories using synthetic data only. Three are fully functional in v1.0.0; the rest are planned." />
+      <PageHeader href="/labs" description="Browser-based, deterministic security laboratories using synthetic data only. Three are fully functional; seven planned labs include interactive conceptual design reviews." />
       <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {LABS.map((lab) => {
           const route = routeByHref(`/labs/${lab.slug}`)!;

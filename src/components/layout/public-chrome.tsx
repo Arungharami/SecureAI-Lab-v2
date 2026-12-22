@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { PublicMobileNav, PublicSearchButton } from "./public-nav-client";
+import { COURSE } from "@/content/course-identity";
 import { ThemeToggle } from "./theme";
 
 export const PUBLIC_NAV = [
@@ -15,7 +16,7 @@ export const PUBLIC_NAV = [
 
 export function PublicHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
+    <header className="sticky top-0 z-30 border-b border-t-4 border-t-[#cc0000] bg-background/85 backdrop-blur supports-[backdrop-filter]:bg-background/70">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-4 px-4 sm:px-6">
         <Link href="/" aria-label="SecureAI Lab home" className="rounded-md">
           <Logo />
@@ -53,14 +54,13 @@ export function PublicFooter() {
         <div className="space-y-3">
           <Logo />
           <p className="max-w-md text-muted-foreground">
-            An independently developed course-support prototype. It is not an official Florida Atlantic University
-            platform and has not been approved by the university. Canvas remains the authoritative system for official
-            course materials, assignments, submissions and grades.
+            {COURSE.disclaimer}
           </p>
         </div>
         <div>
           <h2 className="mb-2 font-medium">Project</h2>
           <ul className="space-y-1.5 text-muted-foreground">
+            <li><a className="underline underline-offset-4 hover:text-foreground" href={COURSE.canvas}>Official Canvas</a></li>
             <li><Link className="hover:text-foreground" href="/about">About</Link></li>
             <li><Link className="hover:text-foreground" href="/documentation">Documentation</Link></li>
             <li><Link className="hover:text-foreground" href="/course/roadmap">Proposed roadmap</Link></li>
@@ -78,7 +78,7 @@ export function PublicFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted-foreground sm:px-6">
-          SecureAI Lab v1.0.0 prototype · Learn. Engineer. Defend. Innovate. · All demonstration data is synthetic.
+          {COURSE.codes} · {COURSE.semester} · Research and development: <a className="underline" href={COURSE.assistant.url}>{COURSE.assistant.name}</a>
         </p>
       </div>
     </footer>

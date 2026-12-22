@@ -3,6 +3,7 @@
 import { ArrowRight, Brain, FlaskConical, Milestone, Plus, Trash } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
+import { ModuleStudyKit } from "./module-study-kit";
 import { StatCard } from "@/components/common/stat-card";
 import { LoadingState, Notice } from "@/components/common/states";
 import { KnowledgeCheckItem } from "@/components/learning/knowledge-check";
@@ -26,11 +27,11 @@ export function PathwayToggle() {
   const [s] = useStudentState();
   if (!s) return null;
   return (
-    <div className="flex items-center gap-2">
+    <div className="flex min-w-0 flex-wrap items-center gap-2">
       <Label htmlFor="pathway" className="text-sm">
         Pathway
       </Label>
-      <NativeSelect id="pathway" className="w-64" value={s.pathway} onChange={(e) => studentStore.set((x) => ({ ...x, pathway: e.target.value as typeof x.pathway }))}>
+      <NativeSelect id="pathway" className="w-full max-w-64" value={s.pathway} onChange={(e) => studentStore.set((x) => ({ ...x, pathway: e.target.value as typeof x.pathway }))}>
         <option value="undergraduate">Undergraduate (CAI 4742) — proposed</option>
         <option value="graduate">Graduate (COT 5930) — proposed</option>
       </NativeSelect>
@@ -44,7 +45,7 @@ export function StudentDashboard() {
   const answered = Object.keys(s.quiz).length;
   const correct = Object.values(s.quiz).filter((q) => q.correct).length;
   const labsDone = FUNCTIONAL_LABS.filter((l) => s.labs[l]?.completedAt).length;
-  const msDone = s.milestones.filter((m) => m.done).length;
+  const msDone = MODULES.filter(m => s.weeklyMilestones?.[m.slug]).length;
   // Suggest the first module with an unanswered or incorrect check.
   const next = MODULES.find((m) => m.knowledgeChecks.some((c) => !s.quiz[c.id]?.correct)) ?? MODULES[0];
 
@@ -56,7 +57,7 @@ export function StudentDashboard() {
       <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <StatCard label="Knowledge checks" value={`${correct} / ${ALL_CHECKS.length}`} hint={`${answered} attempted`} icon={Brain} tone="brand" />
         <StatCard label="Labs completed" value={`${labsDone} / ${FUNCTIONAL_LABS.length}`} hint="Functional labs" icon={FlaskConical} />
-        <StatCard label="Project milestones" value={`${msDone} / ${s.milestones.length}`} icon={Milestone} />
+        <StatCard label="Weekly milestones" value={`${msDone} / ${MODULES.length}`} icon={Milestone} />
         <StatCard label="Pathway" value={s.pathway === "graduate" ? "Graduate" : "Undergraduate"} hint="Proposed, pending approval" />
       </div>
       <div className="grid gap-6 lg:grid-cols-[2fr_1fr]">
@@ -137,7 +138,7 @@ export function ModulesView() {
           return (
             <li key={m.slug} id={m.slug} className="scroll-mt-20">
               <details className="group rounded-xl border bg-card open:shadow-sm">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-3 p-4 [&::-webkit-details-marker]:hidden">
                   <div className="min-w-0">
                     <p className="text-xs font-medium text-muted-foreground">Module {String(m.number).padStart(2, "0")}</p>
                     <p className="font-medium">{m.title}</p>
@@ -150,7 +151,7 @@ export function ModulesView() {
                     <ArrowRight className="size-4 transition-transform group-open:rotate-90" aria-hidden />
                   </div>
                 </summary>
-                <div className="grid gap-5 border-t p-4 md:grid-cols-2">
+                <div className="grid min-w-0 gap-5 border-t p-4 md:grid-cols-2">
                   <section>
                     <h3 className="mb-1 text-sm font-semibold">Learning objectives</h3>
                     <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">{m.objectives.map((o) => <li key={o}>{o}</li>)}</ul>
@@ -169,7 +170,7 @@ export function ModulesView() {
                   <section>
                     <h3 className="mb-1 text-sm font-semibold">Demonstration</h3>
                     <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">{m.demonstrations.map((o) => <li key={o}>{o}</li>)}</ul>
-                    <h3 className="mt-4 mb-1 text-sm font-semibold">Practical exercises</h3>
+                    <h3 className="mt-4 mb-1 text-sm font-semibold">Homework practice (ungraded)</h3>
                     <ul className="list-disc space-y-1 pl-5 text-sm text-muted-foreground">{m.exercises.map((o) => <li key={o}>{o}</li>)}</ul>
                     <h3 className="mt-4 mb-1 text-sm font-semibold">Research question</h3>
                     <p className="text-sm text-muted-foreground">{m.researchQuestions.join(" ")}</p>
@@ -199,6 +200,7 @@ export function ModulesView() {
                     </div>
                   </section>
                 </div>
+                <ModuleStudyKit module={m} />
               </details>
             </li>
           );
@@ -215,7 +217,7 @@ export function PracticeView({ initialModule }: { initialModule: number | null }
     <div className="space-y-4">
       <div className="flex flex-wrap items-end gap-3">
         <Field id="pm" label="Module">
-          <NativeSelect id="pm" className="w-80" value={module} onChange={(e) => setModule(e.target.value === "all" ? "all" : Number(e.target.value))}>
+          <NativeSelect id="pm" className="w-full max-w-80" value={module} onChange={(e) => setModule(e.target.value === "all" ? "all" : Number(e.target.value))}>
             <option value="all">All modules ({ALL_CHECKS.length} questions)</option>
             {MODULES.map((m) => (
               <option key={m.number} value={m.number}>
@@ -291,7 +293,7 @@ export function ProgressView() {
       <Button
         variant="outline"
         onClick={() => {
-          if (window.confirm("Clear all saved quiz and lab progress in this browser?")) studentStore.set((x) => ({ ...x, quiz: {}, labs: {} }));
+          if (window.confirm("Clear all saved quiz, lab, flashcard and weekly milestone progress in this browser?")) studentStore.set((x) => ({ ...x, quiz: {}, labs: {}, review: {}, weeklyMilestones: {} }));
         }}
       >
         <Trash aria-hidden /> Clear my progress

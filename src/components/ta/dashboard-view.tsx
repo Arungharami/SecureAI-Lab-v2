@@ -11,6 +11,7 @@ import { isTimerRunning, sessionsInWeek, summarize } from "@/lib/ta/hours";
 import { TASK_STATUS_LABELS, type Task } from "@/lib/ta/schema";
 import { dueState, sortTasks } from "@/lib/ta/tasks";
 import { addDaysToKey, formatMinutes, localDateKey, weekKey, zonedParts } from "@/lib/time";
+import { suggestWorkload } from "@/lib/ta/workload";
 import { HoursMeter } from "./hours-meter";
 import { DUE_LABEL, PRIORITY_TONE } from "./tasks-view";
 import { categoryLabel, useTa } from "./workspace";
@@ -71,6 +72,7 @@ export function TaDashboardView() {
   const o = useTaOverview();
   const { state } = o;
   const supportTop = [...state.supportTopics].sort((a, b) => b.count - a.count).slice(0, 4);
+  const workload = suggestWorkload(o.open, o.summary.remainingMinutes);
   const reportReady = o.draft?.reviewed ? "Reviewed" : o.draft ? "Draft saved" : "Not started";
 
   return (
@@ -82,6 +84,27 @@ export function TaDashboardView() {
         <StatCard label="Labs ready" value={`${o.labsReady} / ${state.labPrep.length}`} hint="Ready for review or approved" icon={FlaskConical} tone="brand" />
       </div>
 
+      <Card>
+        <CardHeader>
+          <CardTitle>Weekly workload planner</CardTitle>
+          <CardDescription>Proposed priorities within the remaining assigned hours. Tasks are not scheduled or changed automatically.</CardDescription>
+        </CardHeader>
+        <CardContent className="grid gap-6 lg:grid-cols-2">
+          <section>
+            <h3 className="mb-2 text-sm font-semibold">Suggested work</h3>
+            <ul className="divide-y text-sm">{workload.selected.map(t => <li key={t.id} className="flex items-start justify-between gap-3 py-2"><span>{t.title}</span><span className="shrink-0 text-muted-foreground">{formatMinutes(t.estimateMinutes)}</span></li>)}</ul>
+            {!workload.selected.length && <p className="text-sm text-muted-foreground">No eligible estimated tasks fit the remaining hours.</p>}
+            <p className="mt-3 text-sm"><strong>{formatMinutes(workload.remainingMinutes)}</strong> unallocated after suggested tasks.</p>
+            {workload.deferred.length > 0 && <p className="mt-2 text-sm text-muted-foreground">{workload.deferred.length} task(s) require reprioritization, estimates or blocker resolution. Discuss additional hours with the professor.</p>}
+            <Button asChild className="mt-3" variant="outline"><Link href="/ta/tasks">Review priorities</Link></Button>
+          </section>
+          <section>
+            <h3 className="mb-2 text-sm font-semibold">Proposed allocation by category</h3>
+            <ul className="divide-y text-sm">{o.summary.byCategory.map(category => <li key={category.category} className="flex items-start justify-between gap-3 py-2"><span>{category.label}</span><span className="shrink-0 text-muted-foreground">{formatMinutes(category.actualMinutes)} / {formatMinutes(category.plannedMinutes)}</span></li>)}</ul>
+            <p className="mt-2 text-xs text-muted-foreground">Actual / planned. Independent development is tracked separately.</p>
+          </section>
+        </CardContent>
+      </Card>
       <div className="grid gap-6 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader className="flex flex-row items-start justify-between">
