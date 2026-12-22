@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 test("home identifies course and independent academic team", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Security EG with Generative AI");
+  await expect(page.getByText("Teaching Assistant · Research & Development", { exact: true })).toBeVisible();
+  await expect(page.getByText("10 hours/week TA allocation", { exact: true })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Dr. Ionut Cardei" })).toHaveAttribute("href", "https://professor-ionut-cardei.vercel.app/");
   await expect(page.getByRole("link", { name: "Official Canvas" }).first()).toHaveAttribute("href", "https://canvas.fau.edu/");
   await expect(page.getByText("Independent educational prototype — pending academic approval.", { exact: false })).toHaveCount(0);
