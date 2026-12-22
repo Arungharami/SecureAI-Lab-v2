@@ -10,5 +10,5 @@ export const COURSE = {
   assistant: { name: "Arun Kumar Gharami", role: "Ph.D. Student, Computer Engineering", url: "https://arungharami.info/" },
   weeklyHours: 10,
   canvas: "https://canvas.fau.edu/",
-  disclaimer: "Independent educational prototype — pending academic approval. Not an official Florida Atlantic University service. Canvas remains the official platform for assignments, grades and announcements.",
+  disclaimer: "SecureAI Lab is an independent course-support project, not an official university service.",
 } as const;

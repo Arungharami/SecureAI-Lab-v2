@@ -19,7 +19,7 @@ export default function Page() {
         <p><strong>{COURSE.codes} — {COURSE.title}</strong></p>
         <p>{COURSE.semester} · {COURSE.university}<br />{COURSE.college}<br />{COURSE.department}</p>
         <CourseTeam />
-        <p><a href={COURSE.canvas}>Official Canvas</a> · {COURSE.disclaimer}</p>
+        <p><a href={COURSE.canvas}>Official Canvas</a></p>
       </Section>
       <Section title="What this platform adds">
         <p>

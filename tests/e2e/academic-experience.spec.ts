@@ -5,7 +5,13 @@ test("home identifies course and independent academic team", async ({ page }) =>
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Security EG with Generative AI");
   await expect(page.getByRole("link", { name: "Dr. Ionut Cardei" })).toHaveAttribute("href", "https://professor-ionut-cardei.vercel.app/");
   await expect(page.getByRole("link", { name: "Official Canvas" }).first()).toHaveAttribute("href", "https://canvas.fau.edu/");
-  await expect(page.getByText("Independent educational prototype — pending academic approval.", { exact: false }).first()).toBeVisible();
+  await expect(page.getByText("Independent educational prototype — pending academic approval.", { exact: false })).toHaveCount(0);
+  await expect(page.getByText("independent course-support environment", { exact: false })).toBeVisible();
+  const footer = page.locator("footer");
+  await expect(footer.getByRole("heading", { name: "CAI 4742 / COT 5930 – Security EG with Generative AI" })).toBeVisible();
+  await expect(footer.getByRole("link", { name: "professor-ionut-cardei.vercel.app" })).toHaveAttribute("href", "https://professor-ionut-cardei.vercel.app/");
+  await expect(footer.getByRole("link", { name: "arungharami.info" })).toHaveAttribute("href", "https://arungharami.info/");
+  await expect(footer.getByText("NB. Not an official Florida Atlantic University service.", { exact: false })).toBeVisible();
 });
 
 test("student flashcards and milestones persist across reload", async ({ page }) => {

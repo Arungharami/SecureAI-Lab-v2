@@ -52,10 +52,10 @@ export function PublicFooter() {
     <footer className="mt-auto border-t bg-muted/40">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-3">
-          <Logo />
-          <p className="max-w-md text-muted-foreground">
-            {COURSE.disclaimer}
-          </p>
+          <h2 className="text-base font-semibold leading-snug">{COURSE.codes} – {COURSE.title}</h2>
+          <p className="text-muted-foreground"><strong className="font-semibold text-foreground">{COURSE.codes}</strong> | {COURSE.semester} | {COURSE.university}</p>
+          <p className="break-words text-muted-foreground">Course instructor: <a className="text-brand underline underline-offset-4" href={COURSE.instructor.url}>professor-ionut-cardei.vercel.app</a></p>
+          <p className="text-muted-foreground">Research and development: {COURSE.assistant.name} · <a className="text-brand underline underline-offset-4" href={COURSE.assistant.url}>arungharami.info</a></p>
         </div>
         <div>
           <h2 className="mb-2 font-medium">Project</h2>
@@ -78,7 +78,7 @@ export function PublicFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted-foreground sm:px-6">
-          {COURSE.codes} · {COURSE.semester} · Research and development: <a className="underline" href={COURSE.assistant.url}>{COURSE.assistant.name}</a>
+          NB. Not an official Florida Atlantic University service. Canvas remains the official platform for assignments, grades and announcements.
         </p>
       </div>
     </footer>

@@ -36,7 +36,6 @@ export default function Home() {
           </div>
           <div className="space-y-3">
             <CourseTeam />
-            <p className="text-xs leading-relaxed text-[#d9ecff]">{COURSE.disclaimer}</p>
           </div>
         </div>
       </section>
