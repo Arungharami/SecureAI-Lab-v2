@@ -14,6 +14,8 @@ export const studentStateSchema = z.object({
   pathway: z.enum(["undergraduate", "graduate"]),
   quiz: z.record(z.string(), z.object({ choice: z.number().int().min(0), correct: z.boolean(), at: iso })),
   labs: z.record(z.string(), z.object({ completedAt: iso.nullable(), lastRunAt: iso })),
+  review: z.record(z.string(), z.object({ streak: z.number().int().min(0).max(5), due: z.string().regex(/^\d{4}-\d{2}-\d{2}$/) })).optional(),
+  weeklyMilestones: z.record(z.string(), z.boolean()).optional(),
   milestones: z.array(
     z.object({
       id: z.string(),

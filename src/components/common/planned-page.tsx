@@ -1,3 +1,5 @@
+import { LabDesignReview } from "@/components/learning/lab-design-review";
+import { LAB_REVIEWS } from "@/content/lab-reviews";
 import { CalendarClock } from "lucide-react";
 import Link from "next/link";
 import { PageHeader } from "@/components/layout/page-header";
@@ -10,6 +12,8 @@ import { routeByHref } from "@/content/routes";
  */
 export function PlannedPage({ href, plan, related = [] }: { href: string; plan: string[]; related?: { href: string; label: string }[] }) {
   const route = routeByHref(href);
+  const labSlug = href.startsWith("/labs/") ? href.slice(6) : "";
+  const review = LAB_REVIEWS[labSlug];
   return (
     <div>
       <PageHeader href={href} />
@@ -22,7 +26,7 @@ export function PlannedPage({ href, plan, related = [] }: { href: string; plan: 
         </CardHeader>
         <CardContent className="space-y-4 text-sm">
           <p className="text-muted-foreground">
-            {route?.title ?? "This feature"} is planned. Nothing on this page is functional yet, and no data is collected here.
+            {route?.title ?? "This feature"} is planned. {review ? "The full simulation is not implemented; try the conceptual design review below." : "Nothing on this page is functional yet."} No data is collected here.
           </p>
           <div>
             <h2 className="mb-2 font-medium">Planned scope</h2>
@@ -48,6 +52,7 @@ export function PlannedPage({ href, plan, related = [] }: { href: string; plan: 
           )}
         </CardContent>
       </Card>
+      {review && <LabDesignReview slug={labSlug} />}
     </div>
   );
 }

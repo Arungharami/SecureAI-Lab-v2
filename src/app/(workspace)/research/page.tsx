@@ -40,6 +40,15 @@ export default function Page() {
         })}
       </div>
       <Card>
+        <CardHeader><CardTitle>Research methodology</CardTitle><CardDescription>Proposed evidence-first workflow for reproducible evaluation.</CardDescription></CardHeader>
+        <CardContent>
+          <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4 text-sm">
+            {["Define the research question and threat model", "Choose synthetic data and a comparison baseline", "Predefine measures and replicate with fixed settings", "Report evidence, limitations and ethics considerations"].map((step, i) => <li key={step} className="rounded-lg border p-3"><p className="mb-1 font-semibold text-brand">Step {i + 1}</p>{step}</li>)}
+          </ol>
+          <div className="mt-4 flex flex-wrap gap-4 text-sm"><Link href="/research/experiments" className="text-brand underline">Plan an experiment</Link><Link href="/research/library" className="text-brand underline">Find primary references</Link><Link href="/student/projects" className="text-brand underline">Capstone milestones</Link></div>
+        </CardContent>
+      </Card>
+      <Card>
         <CardHeader>
           <CardTitle className="text-base">Research topics</CardTitle>
           <CardDescription>{RESOURCES.length} curated references across {RESEARCH_TOPICS.length} topics.</CardDescription>

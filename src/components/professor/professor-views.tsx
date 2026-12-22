@@ -114,6 +114,10 @@ export function ProfessorOverview() {
           ["/professor/tasks", "Delegate to TA", "Send tasks with estimates"],
           ["/professor/rubrics", "Rubric builder", "Draft and export rubrics"],
           ["/professor/reports", "TA weekly reports", "Review the latest report"],
+          ["/professor/lectures", "Weekly lesson plans", "Draft a module lesson plan"],
+          ["/professor/assignments", "Assignment planning", "Draft practice deliverables"],
+          ["/professor/assessments", "Assessment planning", "Align assessment design with objectives"],
+          ["/research", "Research recommendations", "Evidence and reproducible methodology"],
         ].map(([href, t, d]) => (
           <Link key={href} href={href} className="rounded-xl border bg-card p-4 transition-colors hover:border-brand/50">
             <p className="font-medium">{t}</p>

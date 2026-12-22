@@ -10,6 +10,7 @@ import { Logo } from "@/components/brand/logo";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from "@/components/ui/sheet";
 import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import { COURSE } from "@/content/course-identity";
 import { ROUTES, SECTIONS, type RouteEntry } from "@/content/routes";
 import { isTimerRunning, timerElapsedMs } from "@/lib/ta/hours";
 import { useTaState } from "@/lib/ta/store";
@@ -150,6 +151,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <Logo compact={collapsed} />
           </Link>
         </div>
+        {!collapsed && <div className="border-b px-4 py-3"><p className="text-xs font-semibold text-brand">{COURSE.codes}</p><p className="mt-1 text-xs text-muted-foreground">{COURSE.semester} · Independent prototype</p></div>}
         <div className="flex-1 overflow-y-auto pt-4">
           <SidebarNav collapsed={collapsed} />
         </div>
@@ -185,7 +187,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header
           data-slot="topbar"
-          className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b bg-background/90 px-3 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:px-5"
+          className="sticky top-0 z-30 flex h-14 items-center gap-2 border-b border-t-2 border-t-[#cc0000] bg-background/90 px-3 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:px-5"
         >
           <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setMobileOpen(true)} aria-label="Open navigation">
             <Menu aria-hidden />
