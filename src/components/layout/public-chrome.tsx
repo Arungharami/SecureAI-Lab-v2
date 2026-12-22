@@ -53,9 +53,7 @@ export function PublicFooter() {
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 text-sm sm:px-6 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="space-y-3">
           <Logo />
-          <p className="max-w-md text-muted-foreground">
-            {COURSE.disclaimer}
-          </p>
+          <p className="max-w-md text-muted-foreground">{COURSE.codes} · {COURSE.semester}</p>
         </div>
         <div>
           <h2 className="mb-2 font-medium">Project</h2>
