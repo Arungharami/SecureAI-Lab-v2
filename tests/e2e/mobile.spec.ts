@@ -3,11 +3,13 @@ import { expect, test } from "@playwright/test";
 test("mobile navigation opens and navigates", async ({ page }) => {
   await page.goto("/ta");
   await page.getByRole("button", { name: /open navigation|menu/i }).click();
-  await page.getByRole("dialog").getByRole("link", { name: "Tasks" }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "Calendar & tasks", exact: true }).click();
+  await expect(page).toHaveURL(/\/ta\/calendar$/);
+  await page.getByRole("link", { name: "Manage tasks" }).click();
   await expect(page).toHaveURL(/\/ta\/tasks$/);
 });
 
-for (const path of ["/", "/ta", "/ta/readiness", "/student/modules", "/professor/lectures", "/labs/rag-security", "/labs/prompt-injection", "/analytics", "/settings"]) {
+for (const path of ["/", "/ta", "/ta/readiness", "/student", "/student/assignments", "/student/modules", "/professor/lectures", "/labs/rag-security", "/labs/prompt-injection", "/analytics", "/settings"]) {
   test(`${path} has no horizontal overflow`, async ({ page }) => {
     await page.goto(path);
     await page.waitForLoadState("networkidle");
