@@ -10,7 +10,6 @@ export function CourseTeam() {
             <p className="text-xs font-medium text-muted-foreground">{person.label}</p>
             <a className="font-semibold text-brand underline underline-offset-4" href={person.url}>{person.name}</a>
             <p className="text-sm text-muted-foreground">{person.role}</p>
-            {person.name === COURSE.assistant.name && <p className="text-xs text-muted-foreground">{COURSE.weeklyHours} hours/week TA allocation</p>}
           </div>
         </div>
       ))}
