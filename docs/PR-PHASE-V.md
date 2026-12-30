@@ -42,9 +42,9 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 
 ## GitHub and preview status
 
-- Pushed code commit: `cb15a4c2dab09d51b9f7c9c526b422bc5ba109cd`
+- Pushed model-selection fix commit: `0391a4c1173bc796b3f1a729ed61d156ce1adfd8`
 - Draft PR: https://github.com/Arungharami/SecureAI-Lab-v2/pull/20
-- CI run `52665977141`: lint/typecheck/unit/build/E2E, dependency audit and secret scan all passed for the pushed code commit.
+- CI run `52668517882`: lint/typecheck/unit/reliability/build/E2E, dependency audit and secret scan passed for the pushed fix. Vercel deployment and preview-comment checks also passed.
 - Vercel deployed the preview successfully: https://secureai-lab-v2-git-feature-secu-9c1555-aruns-projects-ba93fc58.vercel.app
 - The preview redirects to Vercel SSO. In-app workflows and deployed environment variables could not be verified. Confirm demonstration-only runtime configuration before sharing access.
 

@@ -67,7 +67,7 @@ SecureAI Cyber Defense Copilot is represented by project milestones and the shar
 - Follow-up scans of `src`, `tests`, `docs`, `.github`, `scripts`, `.env.example` and `package.json`: zero findings. Earlier scans also covered `package-lock.json` and generated `test-results` with zero findings.
 - The ignored `.next` scan reported 8 `generic-api-key` heuristic matches in generated Next.js metadata. Output was redacted and reviewed by rule/path only; `.next` is not staged or committed. This is not a blanket claim that generated artifacts contain no secret-like values.
 - Template exports are generated in browser tests and verified as README/JSON only; no archives or executable files are produced.
-- The Gitleaks CI workflow must complete for the pushed follow-up commit before its result can be recorded here.
+- Gitleaks CI passed for the pushed model-selection fix in run `52668517882`; the workflow scanned the pushed branch.
 
 ## 8. Automated test results
 
@@ -105,7 +105,7 @@ Repository: `Arungharami/SecureAI-Lab-v2`
 Branch: `feature/secureai-studio-v3`
 Default branch: `main`
 Base: `aa6f35e` (same as `main` before RC1).
-Pushed RC1 code commit: `cb15a4c2dab09d51b9f7c9c526b422bc5ba109cd`
+Latest pushed fix commit: `0391a4c1173bc796b3f1a729ed61d156ce1adfd8`
 The working tree was clean after pushing.
 
 ## 12. Pull request readiness
@@ -114,11 +114,11 @@ Draft pull request: [#20](https://github.com/Arungharami/SecureAI-Lab-v2/pull/20
 
 Title: `SecureAI Lab 3.0 RC1 — Interactive AI Security Engineering Studios and Spring 2027 Course Readiness`
 
-GitHub Actions run `52665977141` passed lint/typecheck/unit/build/E2E, dependency audit and secret scan. Vercel preview deployment checks also passed. The PR remains draft and unmerged.
+GitHub Actions run `52668517882` passed lint/typecheck/unit/reliability/build/E2E, dependency audit and secret scan for the model-selection fix. Vercel deployment and preview-comment checks passed. The PR remains draft and unmerged.
 
 ## 13. Vercel preview readiness
 
-The existing Vercel project created the preview successfully:
+The existing Vercel project deployed the pushed fix successfully; the deployment check passed:
 
 `https://secureai-lab-v2-git-feature-secu-9c1555-aruns-projects-ba93fc58.vercel.app`
 
