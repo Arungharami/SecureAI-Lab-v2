@@ -29,8 +29,12 @@ Scope: v1.0.0 public demonstration on Vercel. Method: STRIDE per element of the 
 | Information disclosure | System prompt or confidential material leaked by the model | Secret markers detected and blocked by the output filter; prompts never sent to the client | Low–medium |
 | Information disclosure | Personal data sent to the AI provider | Offline by default; PII redaction before any model call; policy forbids protected data | Low |
 | Information disclosure | Another user's TA records via URL or API | No server-side records; workspace API denies by default | Very low |
-| **D**enial of service | Chat endpoint flooding / cost abuse | Same-origin check, 8 KB body limit, 2,000-char input, 600 output tokens, per-instance rate limit | Medium if live AI is enabled; add Vercel Firewall rules |
+| **D**enial of service | API flooding / cost abuse | Same-origin checks where applicable, bounded request-body reads, Zod field limits, model token limits and per-instance rate limits | Medium if live AI is enabled; add Vercel Firewall rules and distributed limits |
 | **E**levation of privilege | Reaching admin or approval actions | No server actions mutate shared state; permission matrix grants no demo role privileged permissions; `grades:finalize` granted to nobody | Low |
+| Elevation of privilege | Replaying or bypassing agent/MCP approval | Approval tokens are single-use, short-lived, graph/tool-bound and issued by server endpoints | Medium until durable authenticated sessions exist |
+| Information disclosure | Live embedding text or model messages sent to a provider | Server-only provider configuration and explicit execution-mode labeling | Medium when live credentials are enabled; operator approval and provider terms required |
+| **S**SRF | Runtime connectivity endpoint used to reach internal or remote services | Ollama URL restricted to HTTP loopback on port 11434; redirects rejected | Low; the local Ollama service itself must still be trusted |
+| Denial of service | Agent graph or TensorFlow.js resource exhaustion | Graph size limits, tool budgets, execution timeout and bounded browser training controls | Low–medium |
 | Elevation of privilege | XSS through rendered content | React escaping; no untrusted HTML rendering; CSP `object-src 'none'`, `base-uri 'self'` | Medium until nonce CSP (ADR-004) |
 
 ## Out of scope

@@ -28,6 +28,14 @@ test.describe("security boundaries", () => {
     expect(res.status()).toBe(403);
   });
 
+  test("approval APIs reject cross-origin requests", async ({ request }) => {
+    const headers = { origin: "https://evil.example", "content-type": "application/json" };
+    const mcp = await request.post("/api/mcp/approval", { headers, data: { toolName: "security_logs" } });
+    const studio = await request.post("/api/studio/approval", { headers, data: {} });
+    expect(mcp.status()).toBe(403);
+    expect(studio.status()).toBe(403);
+  });
+
   test("chat API returns labelled simulated answers and refuses graded work", async ({ request, baseURL }) => {
     const res = await request.post("/api/ai/chat", {
       headers: { origin: baseURL!, "content-type": "application/json" },
@@ -46,5 +54,61 @@ test.describe("security boundaries", () => {
     expect(h["content-security-policy"]).toContain("frame-ancestors 'none'");
     expect(h["x-content-type-options"]).toBe("nosniff");
     expect(h["x-powered-by"]).toBeUndefined();
+  });
+
+  test("direct agent execution requires an issued approval", async ({ request }) => {
+    const graph = {
+      nodes: [
+        { id: "input", type: "input", label: "Input", config: {} },
+        { id: "approval", type: "approval", label: "Approval", config: {} },
+        { id: "output", type: "output", label: "Output", config: {} },
+      ],
+      edges: [
+        { id: "e1", source: "input", target: "approval" },
+        { id: "e2", source: "approval", target: "output" },
+      ],
+    };
+    const res = await request.post("/api/studio/execute", {
+      headers: { "content-type": "application/json" },
+      data: { graph, message: "test", toolAllowed: true, humanApproved: true, maxToolCalls: 3, maxDurationMs: 20000 },
+    });
+    expect(res.status()).toBe(403);
+  });
+
+  test("MCP medium-risk tool calls require approval", async ({ request }) => {
+    const res = await request.post("/api/mcp", {
+      headers: { "content-type": "application/json" },
+      data: { jsonrpc: "2.0", id: 1, method: "tools/call", params: { name: "security_logs", arguments: { range: "today" } } },
+    });
+    expect(res.status()).toBe(403);
+  });
+
+  test("live embedding endpoint reports unavailable without credentials", async ({ request }) => {
+    const res = await request.post("/api/studio/rag", {
+      headers: { "content-type": "application/json" },
+      data: { query: "agent permissions", chunkSize: 180, chunkOverlap: 20, topK: 3 },
+    });
+    expect(res.status()).toBe(503);
+  });
+
+  test("API endpoints reject oversized request bodies", async ({ request }) => {
+    const body = "x".repeat(33 * 1024);
+    for (const path of [
+      "/api/ai/chat",
+      "/api/mcp",
+      "/api/mcp/approval",
+      "/api/runtime/test",
+      "/api/studio/approval",
+      "/api/studio/execute",
+      "/api/studio/rag",
+      "/api/studio/run",
+      "/api/studio/stream",
+    ]) {
+      const response = await request.post(path, {
+        headers: { "content-type": "application/json" },
+        data: body,
+      });
+      expect(response.status(), path).toBe(413);
+    }
   });
 });

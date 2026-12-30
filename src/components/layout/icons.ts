@@ -2,6 +2,7 @@ import {
   BookOpen,
   Bookmark,
   Bot,
+  Braces,
   Brain,
   CalendarDays,
   ChartColumn,
@@ -36,6 +37,7 @@ import {
   Milestone,
   NotebookPen,
   Presentation,
+  Plug,
   Radar,
   Route,
   ScrollText,
@@ -45,6 +47,7 @@ import {
   Settings,
   ShieldCheck,
   ShieldExclamationPoint,
+  Siren,
   Sparkles,
   Stamp,
   Sun,
@@ -54,6 +57,7 @@ import {
   Timer,
   TrendingUp,
   Users,
+  Workflow,
   type LucideIcon,
 } from "lucide-react";
 
@@ -62,6 +66,7 @@ export const ROUTE_ICONS: Record<string, LucideIcon> = {
   BookOpen,
   Bookmark,
   Bot,
+  Braces,
   Brain,
   CalendarDays,
   ChartColumn,
@@ -96,6 +101,7 @@ export const ROUTE_ICONS: Record<string, LucideIcon> = {
   Milestone,
   NotebookPen,
   Presentation,
+  Plug,
   Radar,
   Route,
   ScrollText,
@@ -105,6 +111,7 @@ export const ROUTE_ICONS: Record<string, LucideIcon> = {
   Settings,
   ShieldCheck,
   ShieldExclamationPoint,
+  Siren,
   Sparkles,
   Stamp,
   Sun,
@@ -114,6 +121,7 @@ export const ROUTE_ICONS: Record<string, LucideIcon> = {
   Timer,
   TrendingUp,
   Users,
+  Workflow,
 };
 
 export function routeIcon(name: string): LucideIcon {

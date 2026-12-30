@@ -1,0 +1,131 @@
+# SecureAI Lab 3.0 — RC1 Final Release Report
+
+Status: local RC1 validation complete; GitHub/Vercel integration pending
+Branch: `feature/secureai-studio-v3`
+Date: 2026-12-29
+
+## 1. Executive summary
+
+RC1 is not a production release. The branch contains a validated demonstration and a set of live-integration interfaces, but live hosted inference, live embeddings and instructor-approved curriculum remain unverified or blocked.
+
+## 2. Final feature inventory
+
+| Area | Classification |
+|---|---|
+| Next.js route application and security headers | Implemented and tested |
+| Runtime setup wizard | Implemented and tested |
+| Deterministic model execution | Implemented and tested |
+| Server-side streaming API | Live unverified; full output is buffered for PII redaction, so token-by-token streaming is unavailable |
+| TensorFlow.js XOR training | Implemented and tested |
+| Transformer attention lesson | Implemented and tested |
+| Visual agent graph execution | Implemented and tested deterministically |
+| Graph approval checkpoint | Demonstration-only; graph/IP-bound single-use token checks are tested, but callers can self-issue tokens |
+| Official MCP SDK path | Implemented and tested locally with a fixed synthetic tool allowlist |
+| MCP approval checkpoint | Demonstration-only; tokens are self-issued, short-lived and not authenticated human approval |
+| Synthetic RAG retrieval and metrics | Implemented and tested deterministically |
+| Server embedding endpoint | Implemented but live unverified |
+| Browser pretrained embeddings | Not implemented |
+| Eight-lab proposed package | Partially implemented; package and starter downloads exist |
+| Ten project templates | Download-verified as README and JSON learning manifests; illustrative pseudocode only, not executable packages |
+| Cyber Defense Copilot reference | Incomplete |
+| TA command center | Implemented and browser-tested locally |
+| Classroom presentation mode | Partially implemented |
+
+## 3. Eight-laboratory readiness
+
+The course package contains eight proposed supplementary laboratory entries with objectives, prerequisites, tools, setup, activities, expected behavior, security, challenges and graduate extensions. Existing linked studios provide executable demonstrations for most entries, but the package is not a separately authored and end-to-end tested eight-lab implementation.
+
+## 4. Ten-template verification
+
+Ten template definitions and browser-download actions exist. Each download contains a README and JSON learning manifest with illustrative pseudocode; they are not executable packages and do not include a package manifest, dependencies or tests. Clean-environment execution was not claimed or verified.
+
+## 5. Capstone verification
+
+SecureAI Cyber Defense Copilot is represented by project milestones and the shared project manifest, but a complete reference application, clean-environment test and live-inference integration are not implemented.
+
+## 6. Security audit
+
+- Hosted credentials remain server-only.
+- Chat and studio APIs validate cross-origin and request shape.
+- Live Studio and RAG provider inputs are PII-redacted before provider calls, and their returned output/query is redacted. Studio responses are buffered until complete for safe full-response redaction; token-by-token delivery is unavailable.
+- API POST bodies are read with per-route byte caps; oversized requests are rejected before JSON parsing.
+- Ollama runtime checks allow only HTTP loopback on port 11434 and reject redirects.
+- MCP protocol execution is limited to a fixed synthetic tool allowlist. Per-tool switches are local demonstration controls, not server-side user authorization.
+- Studio and MCP approval tokens bind to a workflow/tool and caller IP, are single-use in process memory, and are issued only through same-origin-validated endpoints. Any caller can request them; they are demo gates, not independently authenticated human approval, and no consequential action is authorized.
+- Live stream requests still accept a caller-supplied model ID; enforce an operator-owned allowlist before any hosted streaming is enabled.
+- `server-only` markers are absent from `src/lib/ai/provider.ts` and `src/lib/auth/session.ts`; current import sites are server-side and no client leak was found, but restoring these markers remains defense-in-depth follow-up.
+- Process-local approval and rate-limit state is not durable or distributed.
+- Private workspace authorization remains fail closed.
+- Browser-local project storage is not an institutional record store.
+- `.env.example` contains no real values.
+- Gitleaks history and source/test/docs scans found no current leaks.
+
+## 7. Secret scan
+
+- Gitleaks 8.30.1 official Windows release checksum was verified before use.
+- Final staged-change scan: zero findings. Gitleaks scanned the complete staged RC1 diff, including intended new files.
+- Committed Git history scan: zero findings in 36 commits.
+- Full scans of `src`, `tests`, `docs`, `.github`, `scripts`, `.env.example`, `package.json` and `package-lock.json`: zero findings. Generated `test-results` also had zero findings.
+- The ignored `.next` scan reported 8 `generic-api-key` heuristic matches in generated Next.js metadata. Output was redacted and reviewed by rule/path only; `.next` is not staged or committed. This is not a blanket claim that generated artifacts contain no secret-like values.
+- Template exports are generated in browser tests and verified as README/JSON only; no archives or executable files are produced.
+- The existing Gitleaks CI workflow scans the pushed branch and full Git history; its RC1 result remains pending until CI completes.
+
+## 8. Automated test results
+
+- `npm run check`: pass; 144 unit tests; `next typegen` now runs before TypeScript to regenerate stale route types
+- `npm run build`: pass
+- `npm run test:e2e`: pass; 168 browser tests
+- `npm run test:reliability`: pass; clean, warm-1 and warm-2 with 144 tests each
+- `npm audit --omit=dev --audit-level=high`: zero vulnerabilities
+- `git diff --check`: pass
+- The browser suite verified the academic disclaimer, all eight lab entries, all 20 README/JSON template downloads, route response behavior, tablet/mobile overflow and oversized API request rejection; downloaded scaffolds were not executed.
+
+## 9. Runtime availability
+
+No live provider credentials were used for this validation. Demonstration mode is the only verified execution mode. Hosted provider inference and server embeddings are implemented but live-unverified. Local Ollama connectivity is configuration-only until a local server and model are available. Keep preview inference in simulated mode; do not expose hosted inference until model-selection and cost/abuse controls are approved.
+
+## 10. Remaining limitations
+
+- No live hosted model or embedding verification
+- No live token-by-token streaming; output buffering is required for full-response PII redaction
+- Caller-controlled model selection remains a live streaming blocker
+- No live Ollama verification
+- No browser pretrained embedding implementation
+- No complete capstone reference implementation
+- No clean-environment template execution
+- No authenticated cross-user private workspace
+- No distributed rate limiting or approval persistence
+- No RC1 preview deployment or instructor live review at the time of this local report
+- No merge, tag or production release
+
+## 11. GitHub branch status
+
+Repository: `Arungharami/SecureAI-Lab-v2`
+Branch: `feature/secureai-studio-v3`
+Default branch: `main`
+Local base: `aa6f35e` (same as `main` before the RC1 commit). The feature branch has not yet been pushed.
+
+## 12. Pull request readiness
+
+The proposed PR title is:
+
+`SecureAI Lab 3.0 RC1 — Interactive AI Security Engineering Studios and Spring 2027 Course Readiness`
+
+Commit, push and draft-PR authorization has been granted. The authorized workflow is pending the RC1 commit.
+
+## 13. Vercel preview readiness
+
+The existing `secureai-lab` Vercel Git integration is documented to deploy branch previews automatically. After pushing, verify the exact commit's deployment status and protection before sharing its URL. The dashboard could not be opened in this session; preview URL and preview runtime status are not yet verified. Preserve the existing project and deployment guards; paid inference must remain disabled.
+
+## 14. Instructor review checklist
+
+- Confirm the course laboratory sequence and official syllabus authority.
+- Review the five-minute demonstration guide.
+- Confirm whether live provider and spending are authorized.
+- Confirm whether local Ollama is supported.
+- Review template and capstone scope (templates are non-executable learning manifests; capstone remains incomplete).
+- Approve merge and preview deployment separately.
+
+## 15. Production recommendation
+
+Do not merge or promote production in this state. RC1 is suitable for instructor review only after the branch is committed and a protected preview is authorized.

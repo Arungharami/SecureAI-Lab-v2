@@ -9,7 +9,7 @@
 
 export type RouteStatus = "functional" | "demo" | "planned";
 
-export type SectionId = "public" | "ta" | "professor" | "student" | "labs" | "research" | "admin";
+export type SectionId = "public" | "ta" | "professor" | "student" | "labs" | "studios" | "research" | "admin";
 
 export interface RouteEntry {
   href: string;
@@ -28,6 +28,7 @@ export const SECTIONS: { id: SectionId; label: string }[] = [
   { id: "professor", label: "Professor" },
   { id: "student", label: "Student" },
   { id: "labs", label: "Laboratories" },
+  { id: "studios", label: "Engineering Studios" },
   { id: "research", label: "Research & Insights" },
   { id: "admin", label: "Administration" },
   { id: "public", label: "Public" },
@@ -95,7 +96,24 @@ export const ROUTES: RouteEntry[] = [
   { href: "/labs/data-privacy", title: "07 Data Privacy", section: "labs", status: "planned", icon: "EyeOff", description: "Redaction and data minimization." },
   { href: "/labs/model-evaluation", title: "08 Model Evaluation", section: "labs", status: "planned", icon: "Gauge", description: "Precision, recall, robustness and cost." },
   { href: "/labs/defensive-security", title: "09 Defensive Challenge", section: "labs", status: "planned", icon: "Swords", description: "Identify weaknesses and propose defenses." },
-  { href: "/labs/project-studio", title: "10 Project Studio", section: "labs", status: "planned", icon: "Hammer", description: "Capstone proposal to final report." },
+  { href: "/labs/project-studio", title: "10 Project Studio", section: "labs", status: "functional", icon: "Hammer", description: "Capstone proposal and shared project manifest." },
+  { href: "/labs/course-package", title: "Eight Laboratory Package", section: "labs", status: "demo", icon: "BookOpen", description: "Standardized proposed laboratory sequence with downloadable starters." },
+
+  // Engineering studios
+  { href: "/studio/models", title: "Model Studio", section: "studios", status: "functional", icon: "Brain", description: "Configure and execute deterministic or live model experiments." },
+  { href: "/studio/agents", title: "Agent Studio", section: "studios", status: "functional", icon: "Bot", description: "Build, validate and execute a controlled tool-using agent workflow." },
+  { href: "/studio/evaluation", title: "Evaluation Studio", section: "studios", status: "functional", icon: "Gauge", description: "Compare repeated runs and export reproducible results." },
+  { href: "/studio/projects", title: "Project Workspace", section: "studios", status: "functional", icon: "Milestone", description: "Create and continue a credential-free engineering project across studios." },
+  { href: "/studio/training", title: "Neural Training Studio", section: "studios", status: "functional", icon: "Brain", description: "Train a real browser-side TensorFlow.js network on synthetic XOR data." },
+  { href: "/studio/transformer", title: "Transformer Learning", section: "studios", status: "functional", icon: "Braces", description: "Explore token embeddings and scaled dot-product attention." },
+  { href: "/studio/setup", title: "AI Runtime Setup", section: "studios", status: "functional", icon: "Server", description: "Choose demonstration, local, or hosted execution and test connectivity." },
+  { href: "/studio/rag", title: "RAG Studio", section: "studios", status: "functional", icon: "Database", description: "Run synthetic retrieval and grounding experiments." },
+  { href: "/studio/mcp", title: "MCP Studio", section: "studios", status: "functional", icon: "Plug", description: "Inspect controlled MCP tools and permissions." },
+  { href: "/studio/security", title: "Security Arena", section: "studios", status: "functional", icon: "ShieldExclamationPoint", description: "Run paired synthetic defensive security exercises." },
+  { href: "/studio/code", title: "Secure Code Studio", section: "studios", status: "functional", icon: "CodeXml", description: "Review and remediate controlled insecure code." },
+  { href: "/studio/devsecops", title: "DevSecOps Studio", section: "studios", status: "functional", icon: "Workflow", description: "Simulate CI/CD security gates." },
+  { href: "/studio/incident-response", title: "Incident Response", section: "studios", status: "functional", icon: "Siren", description: "Practice evidence-based incident triage." },
+  { href: "/studio/threat-intelligence", title: "Threat Intelligence", section: "studios", status: "functional", icon: "Radar", description: "Analyze synthetic intelligence reports." },
 
   // Research & insights
   { href: "/research", title: "Research center", section: "research", status: "functional", icon: "Microscope", description: "Research hub." },

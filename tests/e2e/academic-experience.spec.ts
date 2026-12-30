@@ -13,7 +13,9 @@ test("home identifies course and independent academic team", async ({ page }) =>
   await expect(footer.getByRole("heading", { name: "CAI 4742 / COT 5930 – Security EG with Generative AI" })).toBeVisible();
   await expect(footer.getByRole("link", { name: "professor-ionut-cardei.vercel.app" })).toHaveAttribute("href", "https://professor-ionut-cardei.vercel.app/");
   await expect(footer.getByRole("link", { name: "arungharami.info" })).toHaveAttribute("href", "https://arungharami.info/");
-  await expect(footer.getByText("NB. Not an official Florida Atlantic University service.", { exact: false })).toBeVisible();
+  await expect(footer.getByText("SecureAI Lab is an independently developed supplementary educational platform.", { exact: false })).toBeVisible();
+  await expect(footer.getByText("Canvas remains the official platform for assignments, grades and announcements.", { exact: false })).toBeVisible();
+  await expect(footer.getByText("Any instructor-approved Spring 2027 syllabus, if issued, remains the final curriculum authority.", { exact: false })).toBeVisible();
 });
 
 test("student flashcards and milestones persist across reload", async ({ page }) => {

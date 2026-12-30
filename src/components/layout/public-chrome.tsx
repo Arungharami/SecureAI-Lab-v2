@@ -78,7 +78,7 @@ export function PublicFooter() {
       </div>
       <div className="border-t">
         <p className="mx-auto max-w-6xl px-4 py-4 text-xs text-muted-foreground sm:px-6">
-          NB. Not an official Florida Atlantic University service. Canvas remains the official platform for assignments, grades and announcements.
+          SecureAI Lab is an independently developed supplementary educational platform. It is not an official Florida Atlantic University service. Canvas remains the official platform for assignments, grades and announcements. Any instructor-approved Spring 2027 syllabus, if issued, remains the final curriculum authority.
         </p>
       </div>
     </footer>

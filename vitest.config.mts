@@ -1,12 +1,13 @@
 import react from "@vitejs/plugin-react";
 import { defineConfig } from "vitest/config";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   cacheDir: process.env.VITEST_CACHE_DIR ?? "node_modules/.vite",
   plugins: [react()],
   resolve: {
     tsconfigPaths: true,
-    alias: { "server-only": new URL("./tests/unit/server-only-stub.ts", import.meta.url).pathname.replace(/^\/([A-Za-z]:)/, "$1") },
+    alias: { "server-only": fileURLToPath(new URL("./tests/unit/server-only-stub.ts", import.meta.url)) },
   },
   test: {
     environment: "node",

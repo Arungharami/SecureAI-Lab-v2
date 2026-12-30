@@ -1,4 +1,3 @@
-import "server-only";
 import { gateway, generateText } from "ai";
 import type { LiveGenerate } from "./service";
 
