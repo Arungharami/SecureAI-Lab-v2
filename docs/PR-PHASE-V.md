@@ -26,7 +26,7 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 - `npm run test:reliability`: three passes, 146 unit tests per pass
 - `npm audit --omit=dev --audit-level=high`: passes the high-severity threshold; one moderate `minimatch` advisory is reported
 - `git diff --check`: pass
-- Gitleaks is unavailable locally; prior commit scans passed, but this change requires the existing Gitleaks CI job after push. Eight redacted heuristic matches from an earlier scan were confined to ignored `.next` metadata.
+- Gitleaks is unavailable locally. The existing Gitleaks CI scan passed for security commit `69474d206c30f3eb3070872afb26f5384081ff08` in run `52673176504`; no findings were reported. Eight redacted heuristic matches from an earlier scan were confined to ignored `.next` metadata.
 - Browser-tested all ten template pairs (20 files); these are non-executable README/JSON manifests, not runnable packages
 - Browser-tested desktop/mobile flows, a tablet viewport, academic disclaimer and oversized API rejection
 
@@ -43,9 +43,9 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 
 ## GitHub and preview status
 
-- Pushed model-selection fix commit: `0391a4c1173bc796b3f1a729ed61d156ce1adfd8`
+- Pushed hosted-inference security fix commit: `69474d206c30f3eb3070872afb26f5384081ff08`
 - Draft PR: https://github.com/Arungharami/SecureAI-Lab-v2/pull/20
-- CI run `52668517882`: lint/typecheck/unit/reliability/build/E2E, dependency audit and secret scan passed for the pushed fix. Vercel deployment and preview-comment checks also passed.
+- CI run `52673176504`: lint/typecheck/unit/reliability/build/E2E, dependency audit and Gitleaks secret scan passed. Vercel deployment and preview-comment checks also passed.
 - Vercel deployed the preview successfully: https://secureai-lab-v2-git-feature-secu-9c1555-aruns-projects-ba93fc58.vercel.app
 - The preview redirects to Vercel SSO. In-app workflows and deployed environment variables could not be verified. Confirm demonstration-only runtime configuration before sharing access.
 

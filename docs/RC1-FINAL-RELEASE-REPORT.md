@@ -1,6 +1,6 @@
 # SecureAI Lab 3.0 — RC1 Final Release Report
 
-Status: hosted-inference security gate and local validation complete; push and updated PR checks pending
+Status: hosted-inference security gate pushed; PR CI and secret scan passed; protected preview deployed
 Branch: `feature/secureai-studio-v3`
 Date: 2026-12-29
 
@@ -63,12 +63,12 @@ SecureAI Cyber Defense Copilot is represented by project milestones and the shar
 
 ## 7. Secret scan
 
-- Gitleaks is not installed in the current Windows environment. The existing pull-request CI workflow runs Gitleaks against PR commits; a scan of this change is pending push.
+- Gitleaks is not installed in the current Windows environment. The existing pull-request CI workflow ran Gitleaks against the pushed security commit and passed with no findings.
 - Previous Gitleaks staged-diff scan after the model-selection fix: zero findings. A `--all` Git history scan covered 38 commits with zero findings.
 - Previous scans of `src`, `tests`, `docs`, `.github`, `scripts`, `.env.example` and `package.json`: zero findings. Earlier scans also covered `package-lock.json` and generated `test-results` with zero findings.
 - The ignored `.next` scan reported 8 `generic-api-key` heuristic matches in generated Next.js metadata. Output was redacted and reviewed by rule/path only; `.next` is not staged or committed. This is not a blanket claim that generated artifacts contain no secret-like values.
 - Template exports are generated in browser tests and verified as README/JSON only; no archives or executable files are produced.
-- Gitleaks CI passed for the previous pushed model-selection fix in run `52668517882`; this is not clearance for the current unpushed diff.
+- Gitleaks CI passed for security commit `69474d206c30f3eb3070872afb26f5384081ff08` in run `52673176504`. The workflow scanned the pushed PR commit; no actual secret values were included in the report.
 
 ## 8. Automated test results
 
@@ -106,7 +106,7 @@ Repository: `Arungharami/SecureAI-Lab-v2`
 Branch: `feature/secureai-studio-v3`
 Default branch: `main`
 Base: `aa6f35e` (same as `main` before RC1).
-Latest pushed fix commit: `0391a4c1173bc796b3f1a729ed61d156ce1adfd8`
+Latest pushed security fix commit: `69474d206c30f3eb3070872afb26f5384081ff08`
 The working tree was clean after pushing.
 
 ## 12. Pull request readiness
@@ -115,7 +115,7 @@ Draft pull request: [#20](https://github.com/Arungharami/SecureAI-Lab-v2/pull/20
 
 Title: `SecureAI Lab 3.0 RC1 — Interactive AI Security Engineering Studios and Spring 2027 Course Readiness`
 
-GitHub Actions run `52668517882` passed lint/typecheck/unit/reliability/build/E2E, dependency audit and secret scan for the model-selection fix. Vercel deployment and preview-comment checks passed. The PR remains draft and unmerged.
+GitHub Actions run `52673176504` passed lint, typecheck, unit, reliability, build, E2E, dependency audit and secret scan for the hosted-inference gate. Vercel deployment and preview-comment checks passed. The PR remains draft and unmerged.
 
 ## 13. Vercel preview readiness
 
