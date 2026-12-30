@@ -15,23 +15,24 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 - An eight-lab proposed course package, ten template manifests, an instructor guide and RC1 release evidence
 - Server-side PII redaction for live Studio/RAG requests; Studio output is buffered for complete-response redaction
 - Server-owned live model selection: client-supplied model IDs are rejected and execution traces report the configured model
+- Hosted model and embedding execution is code-gated off until server-verified authentication and durable shared usage/spending controls are implemented and approved
 - Bounded API request-body reads and loopback-only Ollama connectivity checks
 
 ## Verification
 
-- `npm run check`: pass; 145 unit tests; route types regenerated before TypeScript
+- `npm run check`: pass; 146 unit tests; route types regenerated before TypeScript
 - `npm run build`: pass
-- `npm run test:e2e`: pass; 168 browser tests
-- `npm run test:reliability`: three passes, 145 unit tests per pass
+- `npm run test:e2e`: pass; 169 browser tests, including hosted-inference availability
+- `npm run test:reliability`: three passes, 146 unit tests per pass
 - `npm audit --omit=dev --audit-level=high`: passes the high-severity threshold; one moderate `minimatch` advisory is reported
 - `git diff --check`: pass
-- Gitleaks 8.30.1: zero findings in the follow-up staged diff, 38 history commits and rescanned source/docs/tests/config; 8 redacted `generic-api-key` heuristic matches remain only in ignored `.next` metadata from the earlier generated-artifact scan
+- Gitleaks is unavailable locally; prior commit scans passed, but this change requires the existing Gitleaks CI job after push. Eight redacted heuristic matches from an earlier scan were confined to ignored `.next` metadata.
 - Browser-tested all ten template pairs (20 files); these are non-executable README/JSON manifests, not runnable packages
 - Browser-tested desktop/mobile flows, a tablet viewport, academic disclaimer and oversized API rejection
 
 ## Explicitly not verified
 
-- Live hosted provider inference
+- Hosted provider integration interfaces (provider execution remains code-gated off)
 - Live embedding generation
 - Local Ollama inference
 - Full eight-lab course package (the package is proposed and not independently end-to-end verified)
@@ -51,7 +52,7 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 ## Runtime and deployment
 
 - No runtime credentials are required for demonstration mode; `AI_MODE=simulated` is the default in the checked-in example.
-- Keep live provider, embeddings and private workspace disabled in the Vercel preview.
+- Keep hosted provider calls, hosted embeddings and private workspace disabled in the Vercel preview; setting server environment variables does not enable hosted execution.
 - Use the existing protected `secureai-lab` Vercel project; do not create a duplicate or change production.
 - Verify the deployment status and preview runtime mode before distributing the protected URL.
 - Do not promote to production or merge this draft PR without separate approval.
@@ -66,4 +67,4 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 
 ## Release guards
 
-Do not merge to `main`, create a release tag or promote production. Live inference stays disabled unless credentials, spending limits and durable abuse/approval controls are independently approved and verified. The streaming route uses only the server-configured `AI_MODEL` and rejects caller-supplied model IDs; the preview must remain in demonstration mode.
+Do not merge to `main`, create a release tag or promote production. Hosted inference stays code-gated off until server-verified authentication and durable shared usage/spending controls are implemented and independently approved. The streaming route rejects caller-supplied model IDs; the preview must remain in demonstration mode.

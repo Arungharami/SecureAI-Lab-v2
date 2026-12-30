@@ -7,7 +7,7 @@ This guide is for a classroom demonstration of the independently developed Secur
 1. Open the home page.
 2. State that Canvas remains authoritative for assignments, grades and announcements.
 3. Explain that demonstration mode is deterministic and requires no API key.
-4. Open Runtime Setup and show why live provider status is unavailable until server configuration exists.
+4. Open Runtime Setup and show that hosted inference is deliberately unavailable until authenticated access and durable shared usage/spending controls are implemented and approved.
 
 ## Model Studio
 
@@ -55,7 +55,7 @@ This guide is for a classroom demonstration of the independently developed Secur
 2. Run grounded, missing, conflict and access-control experiments.
 3. Explain authorization before ranking.
 4. Use the security Arena for before-and-after prompt-injection behavior.
-5. State that live embeddings are server-configured and currently unverified.
+5. State that hosted embeddings are code-gated off; live embeddings are not available in this release.
 
 ## Course laboratory and templates
 
@@ -67,7 +67,7 @@ This guide is for a classroom demonstration of the independently developed Secur
 
 ## Known limitations
 
-- Live hosted provider inference is disabled or unverified.
+- Live hosted provider inference is code-gated off, regardless of environment credentials.
 - Local Ollama integration requires a local server and authorized model.
 - Browser pretrained embeddings are not implemented.
 - Capstone reference implementation is incomplete.

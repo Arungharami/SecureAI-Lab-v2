@@ -1,6 +1,6 @@
 # SecureAI Lab 3.0 — Phase V implementation report
 
-Status: release-candidate work on `feature/secureai-studio-v3`; no production publication or merge.
+Status: historical Phase V implementation report for `feature/secureai-studio-v3`; see the RC1 final release report for the latest security gate and validation status. No production publication or merge.
 
 ## Executive summary
 
@@ -22,7 +22,7 @@ Phase V establishes the repository-level release candidate, acceptance matrix, r
 
 - **Deterministic demonstration:** existing laboratories, neural network, transformer, RAG keyword/hybrid comparison and MCP simulation
 - **Official protocol:** educational MCP server and browser client
-- **Implemented live unverified:** model streaming, Vercel AI Gateway, Ollama connectivity and live embeddings
+- **Hosted calls blocked:** Vercel AI Gateway and server embeddings remain code-gated off until server-verified authentication and durable shared usage/spending controls are available; Ollama connectivity remains configuration-only
 - **Live integration verified:** none until authorized credentials and a live provider response are available
 - **Blocked:** live hosted/Local inference, browser-pretrained embeddings, capstone reference implementation, classroom production deployment
 
@@ -30,11 +30,11 @@ Phase V establishes the repository-level release candidate, acceptance matrix, r
 
 An earlier Phase V run recorded 127 unit tests and 162 browser tests. Final RC1 validation on the current worktree reports:
 
-- `npm run check`: pass; 144 unit tests, TypeScript and lint
+- `npm run check`: pass; 146 unit tests, TypeScript and lint
 - `npm run build`: pass
-- `npm run test:e2e`: pass; 168 Playwright browser tests
-- `npm run test:reliability`: three passes of 144 unit tests each
-- `npm audit --omit=dev --audit-level=high`: zero vulnerabilities
+- `npm run test:e2e`: pass; 169 Playwright browser tests, including hosted-inference availability
+- `npm run test:reliability`: three passes of 146 unit tests each
+- `npm audit --omit=dev --audit-level=high`: high-severity threshold passes; one moderate `minimatch` advisory remains
 
 These counts describe the tested local worktree; CI must also pass on the pushed commit.
 
@@ -50,7 +50,7 @@ These counts describe the tested local worktree; CI must also pass on the pushed
 | Unauthorized tool rejection | Implemented and unit/browser-tested |
 | Project export | Credential-free JSON export implemented |
 | Classroom demo | Partial: full-screen primitives exist, but an instructor-only presentation workflow is not complete |
-| Live model streaming | Implemented but live unverified |
+| Live model streaming | Blocked by the hosted-inference gate; live behavior not verified |
 
 ## Remaining release gates
 

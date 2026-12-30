@@ -20,12 +20,12 @@ This matrix distinguishes implemented behavior from live integrations. It does n
 | Area | Classification | Evidence |
 |---|---|---|
 | Next.js application, route registry and build | Implemented and tested | Production build passes; route browser tests pass |
-| Unit validation | Implemented and tested | 144 unit tests |
-| Playwright desktop/tablet/mobile/a11y validation | Implemented and tested | 168 browser tests |
+| Unit validation | Implemented and tested | 146 unit tests pass with the hosted-inference gate change |
+| Playwright desktop/tablet/mobile/a11y validation | Implemented and tested | 169 browser tests |
 | Shared credential-free project manifest | Implemented and tested | Project import/export unit and browser tests |
 | Browser-local project persistence | Implemented and tested | Project store browser reload test |
 | Runtime setup wizard | Implemented and tested | Demonstration/local/hosted status and connectivity UI |
-| Vercel hosted provider inference | Implemented but live unverified | Server API exists; no gateway key is configured; Studio response is buffered for full-output PII redaction |
+| Vercel hosted provider inference | Blocked | Central server gate keeps provider calls disabled regardless of `AI_MODE` or configured credentials; authenticated access and durable shared usage/spending controls are not available |
 | Local Ollama model inference | Implemented but live unverified | Runtime endpoint checks `/api/tags`; no local endpoint configured |
 | Browser TensorFlow.js training | Implemented and tested | XOR training and export browser test |
 | Transformer attention calculator | Implemented and tested | Browser rendering and unit-level calculations |
@@ -33,17 +33,17 @@ This matrix distinguishes implemented behavior from live integrations. It does n
 | Studio approval checkpoint | Demonstration-only | Graph-bound, single-use token checks are tested; any caller can self-issue a token, so this is not authenticated human approval |
 | Official MCP protocol endpoint | Implemented and tested with synthetic tools | SDK server/client, fixed tool allowlist, tool listing and execution browser test |
 | MCP approval checkpoint | Demonstration-only | Short-lived, single-use tokens are self-issued and do not authorize consequential actions |
-| Server embedding endpoint | Implemented but live unverified | Credentials absent; 503 is returned honestly |
+| Server embedding endpoint | Blocked | Hosted inference gate prevents provider embedding calls; request returns unavailable |
 | Browser embedding model | Not implemented | TensorFlow Universal Sentence Encoder dependency conflict blocked a compatible implementation |
-| Live provider streaming | Blocked | Caller-selected models are rejected; deployment credentials, spending limits and durable abuse controls remain unavailable or unverified |
+| Live provider streaming | Blocked | Caller-selected models are rejected and all hosted execution is code-gated off pending verified authentication and durable shared usage/spending controls |
 
 ## Studios and laboratories
 
 | Feature | Classification |
 |---|---|
-| Model Studio | Implemented and tested; live mode unverified |
+| Model Studio | Deterministic demonstration implemented and tested; hosted execution blocked |
 | Agent Studio | Implemented and tested deterministically |
-| RAG Studio | Partially implemented: deterministic and live-endpoint paths exist; browser pretrained embeddings remain absent |
+| RAG Studio | Partially implemented: deterministic path is tested; live endpoint is blocked and browser pretrained embeddings remain absent |
 | MCP Studio | Implemented and tested with real SDK protocol and simulated fallback |
 | Security Arena | Deterministic demonstration |
 | Secure Code Studio | Deterministic demonstration |
@@ -92,7 +92,7 @@ This matrix distinguishes implemented behavior from live integrations. It does n
 
 ## Remaining release gates
 
-1. Obtain a secure hosted provider credential and spending approval before live testing.
+1. Implement server-verified caller authentication and durable shared rate/spending limits, then obtain provider credentials and spending approval before any live testing.
 2. Obtain local Ollama or other approved local runtime infrastructure before live local testing.
 3. Complete a reliable, compatible browser embedding model path or retain the documented server-only embedding option.
 4. Complete and standardize all eight proposed course laboratories.

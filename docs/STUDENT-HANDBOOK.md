@@ -8,5 +8,5 @@ SecureAI Lab is an optional practice space. **Canvas is the official source** fo
 - **Labs**: safe, simulated experiments. Never use these techniques against systems you do not own or are not authorized to test.
 - **Tutor**: explains concepts with hints and cites course material. It will not write graded work, and responses are simulated offline in this release. Follow the course AI policy.
 - **Privacy**: do not enter personal information. Nothing you do here is visible to instructors.
-- **Runtime setup**: start in Demonstration mode. Use local or hosted inference only after the instructor authorizes the environment.
+- **Runtime setup**: start in Demonstration mode. Hosted inference is unavailable in this release; local runtime availability depends on an instructor-provided local server.
 - **Projects and downloads**: project manifests are stored in this browser and exports omit credentials. Use synthetic data only.

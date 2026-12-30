@@ -9,9 +9,13 @@ const aiMocks = vi.hoisted(() => ({
   generateText: vi.fn(),
   streamText: vi.fn(),
 }));
+const providerMocks = vi.hoisted(() => ({
+  aiStatus: vi.fn(),
+}));
 
 vi.mock("ai", () => aiMocks);
 vi.mock("server-only", () => ({}));
+vi.mock("@/lib/ai/provider", () => providerMocks);
 
 import { POST as runStudio } from "@/app/api/studio/run/route";
 import { POST as streamStudio } from "@/app/api/studio/stream/route";
@@ -27,6 +31,7 @@ beforeEach(() => {
   vi.stubEnv("AI_MODE", "live");
   vi.stubEnv("AI_GATEWAY_API_KEY", "test-only");
   vi.stubEnv("AI_MODEL", "openai/test-model");
+  providerMocks.aiStatus.mockReturnValue({ mode: "live", model: "openai/test-model", reason: "Test provider enabled." });
   aiMocks.generateText.mockResolvedValue({
     text: "The learner is student@example.test",
     usage: { inputTokens: 4, outputTokens: 5 },
@@ -43,7 +48,7 @@ afterEach(() => {
   vi.clearAllMocks();
 });
 
-describe("live Studio provider routes", () => {
+describe("Studio provider routes under mocked live status", () => {
   it("redacts model inputs and output in Studio runs", async () => {
     const response = await runStudio(request("/api/studio/run", {
       config: {
@@ -98,6 +103,47 @@ describe("live Studio provider routes", () => {
     expect(response.status).toBe(400);
     expect(aiMocks.gateway).not.toHaveBeenCalled();
     expect(aiMocks.streamText).not.toHaveBeenCalled();
+  });
+
+  it("blocks provider-backed Studio and RAG requests when hosted access is disabled", async () => {
+    providerMocks.aiStatus.mockReturnValue({
+      mode: "simulated",
+      model: null,
+      reason: "Hosted inference is disabled until authenticated access and durable shared usage limits are verified.",
+    });
+    const runResponse = await runStudio(request("/api/studio/run", {
+      config: {
+        provider: "openai",
+        model: "openai/test-model",
+        executionMode: "live",
+        temperature: 0.2,
+        topP: 0.9,
+        maxOutputTokens: 128,
+        systemInstructions: "",
+        userMessage: "Hello",
+      },
+      approvedTool: "search_notes",
+      toolAllowed: true,
+      humanApproval: false,
+      toolBudget: 1,
+      timeoutMs: 10000,
+      retries: 0,
+    }));
+    const streamResponse = await streamStudio(request("/api/studio/stream", { prompt: "Hello" }));
+    const ragResponse = await runRag(request("/api/studio/rag", {
+      query: "approved security policy",
+      chunkSize: 180,
+      chunkOverlap: 20,
+      topK: 3,
+    }));
+
+    expect(runResponse.status).toBe(503);
+    expect(streamResponse.status).toBe(503);
+    expect(ragResponse.status).toBe(503);
+    expect(aiMocks.generateText).not.toHaveBeenCalled();
+    expect(aiMocks.streamText).not.toHaveBeenCalled();
+    expect(aiMocks.embedMany).not.toHaveBeenCalled();
+    expect(aiMocks.gateway).not.toHaveBeenCalled();
   });
 
   it("redacts the RAG query before embedding and returning it", async () => {

@@ -20,6 +20,15 @@ test.describe("security boundaries", () => {
     expect(JSON.stringify(body)).not.toMatch(/key|token|secret/i);
   });
 
+  test("hosted inference reports unavailable in the default runtime configuration", async ({ request }) => {
+    const res = await request.get("/api/runtime/status");
+    expect(res.ok()).toBe(true);
+    const body = await res.json();
+    expect(body.executionModes.hosted.available).toBe(false);
+    expect(body.executionModes.hosted.model).toBeNull();
+    expect(body.executionModes.hosted.reason).toBeTruthy();
+  });
+
   test("chat API rejects cross-origin requests", async ({ request }) => {
     const res = await request.post("/api/ai/chat", {
       headers: { origin: "https://evil.example", "content-type": "application/json" },
@@ -83,12 +92,15 @@ test.describe("security boundaries", () => {
     expect(res.status()).toBe(403);
   });
 
-  test("live embedding endpoint reports unavailable without credentials", async ({ request }) => {
+  test("server embedding endpoint stays unavailable while hosted execution is gated off", async ({ request }) => {
     const res = await request.post("/api/studio/rag", {
       headers: { "content-type": "application/json" },
       data: { query: "agent permissions", chunkSize: 180, chunkOverlap: 20, topK: 3 },
     });
     expect(res.status()).toBe(503);
+    const body = await res.json();
+    expect(body.mode).toBe("demonstration");
+    expect(body.reason).toBeTruthy();
   });
 
   test("API endpoints reject oversized request bodies", async ({ request }) => {

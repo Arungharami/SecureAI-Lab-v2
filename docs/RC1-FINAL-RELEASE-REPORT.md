@@ -1,12 +1,12 @@
 # SecureAI Lab 3.0 — RC1 Final Release Report
 
-Status: local RC1 validation complete; GitHub/Vercel integration pending
+Status: hosted-inference security gate and local validation complete; push and updated PR checks pending
 Branch: `feature/secureai-studio-v3`
 Date: 2026-12-29
 
 ## 1. Executive summary
 
-RC1 is not a production release. The branch contains a validated demonstration and a set of live-integration interfaces, but live hosted inference, live embeddings and instructor-approved curriculum remain unverified or blocked.
+RC1 is not a production release. The branch contains a validated demonstration and live-integration interfaces that are code-gated off; hosted inference, live embeddings and instructor-approved curriculum remain unavailable or unverified.
 
 ## 2. Final feature inventory
 
@@ -15,7 +15,7 @@ RC1 is not a production release. The branch contains a validated demonstration a
 | Next.js route application and security headers | Implemented and tested |
 | Runtime setup wizard | Implemented and tested |
 | Deterministic model execution | Implemented and tested |
-| Server-side streaming API | Live unverified; full output is buffered for PII redaction, so token-by-token streaming is unavailable |
+| Server-side streaming API | Hosted calls blocked; full output is buffered for PII redaction, so token-by-token streaming is unavailable |
 | TensorFlow.js XOR training | Implemented and tested |
 | Transformer attention lesson | Implemented and tested |
 | Visual agent graph execution | Implemented and tested deterministically |
@@ -23,7 +23,7 @@ RC1 is not a production release. The branch contains a validated demonstration a
 | Official MCP SDK path | Implemented and tested locally with a fixed synthetic tool allowlist |
 | MCP approval checkpoint | Demonstration-only; tokens are self-issued, short-lived and not authenticated human approval |
 | Synthetic RAG retrieval and metrics | Implemented and tested deterministically |
-| Server embedding endpoint | Implemented but live unverified |
+| Server embedding endpoint | Hosted calls blocked; live embeddings are not verified |
 | Browser pretrained embeddings | Not implemented |
 | Eight-lab proposed package | Partially implemented; package and starter downloads exist |
 | Ten project templates | Download-verified as README and JSON learning manifests; illustrative pseudocode only, not executable packages |
@@ -52,42 +52,43 @@ SecureAI Cyber Defense Copilot is represented by project milestones and the shar
 - Ollama runtime checks allow only HTTP loopback on port 11434 and reject redirects.
 - MCP protocol execution is limited to a fixed synthetic tool allowlist. Per-tool switches are local demonstration controls, not server-side user authorization.
 - Studio and MCP approval tokens bind to a workflow/tool and caller IP, are single-use in process memory, and are issued only through same-origin-validated endpoints. Any caller can request them; they are demo gates, not independently authenticated human approval, and no consequential action is authorized.
-- Live streaming rejects caller-supplied model IDs and uses only the server-configured `AI_MODEL`; hosted streaming remains blocked until deployment credentials, spending limits and durable abuse controls are approved and verified.
+- Hosted provider and embedding calls are code-gated off regardless of `AI_MODE` or configured credentials; the server returns simulated/unavailable status until authenticated access and durable shared usage/spending limits are implemented and verified.
+- Live streaming rejects caller-supplied model IDs, but that validation is not authorization or cost control; no hosted request is made while the central gate is closed.
 - `server-only` markers are absent from `src/lib/ai/provider.ts` and `src/lib/auth/session.ts`; current import sites are server-side and no client leak was found, but restoring these markers remains defense-in-depth follow-up.
 - Process-local approval and rate-limit state is not durable or distributed.
 - Private workspace authorization remains fail closed.
 - Browser-local project storage is not an institutional record store.
 - `.env.example` contains no real values.
-- Gitleaks history and source/test/docs scans found no current leaks.
+- Prior Gitleaks history and source/test/docs scans found no current leaks; the current working-tree changes still require a fresh scan.
 
 ## 7. Secret scan
 
-- Gitleaks 8.30.1 official Windows release checksum was verified before use.
-- Follow-up staged-diff scan after the model-selection fix: zero findings. A `--all` Git history scan covered 38 commits with zero findings.
-- Follow-up scans of `src`, `tests`, `docs`, `.github`, `scripts`, `.env.example` and `package.json`: zero findings. Earlier scans also covered `package-lock.json` and generated `test-results` with zero findings.
+- Gitleaks is not installed in the current Windows environment. The existing pull-request CI workflow runs Gitleaks against PR commits; a scan of this change is pending push.
+- Previous Gitleaks staged-diff scan after the model-selection fix: zero findings. A `--all` Git history scan covered 38 commits with zero findings.
+- Previous scans of `src`, `tests`, `docs`, `.github`, `scripts`, `.env.example` and `package.json`: zero findings. Earlier scans also covered `package-lock.json` and generated `test-results` with zero findings.
 - The ignored `.next` scan reported 8 `generic-api-key` heuristic matches in generated Next.js metadata. Output was redacted and reviewed by rule/path only; `.next` is not staged or committed. This is not a blanket claim that generated artifacts contain no secret-like values.
 - Template exports are generated in browser tests and verified as README/JSON only; no archives or executable files are produced.
-- Gitleaks CI passed for the pushed model-selection fix in run `52668517882`; the workflow scanned the pushed branch.
+- Gitleaks CI passed for the previous pushed model-selection fix in run `52668517882`; this is not clearance for the current unpushed diff.
 
 ## 8. Automated test results
 
-- `npm run check`: pass; 145 unit tests; `next typegen` now runs before TypeScript to regenerate stale route types
+- `npm run check`: pass; 146 unit tests; `next typegen` runs before TypeScript to regenerate stale route types
 - `npm run build`: pass
-- `npm run test:e2e`: pass; 168 browser tests
-- `npm run test:reliability`: pass; clean, warm-1 and warm-2 with 145 tests each
+- `npm run test:e2e`: pass; 169 browser tests
+- `npm run test:reliability`: pass; clean, warm-1 and warm-2 with 146 tests each
 - `npm audit --omit=dev --audit-level=high`: passes the high-severity threshold; one moderate `minimatch` advisory is reported
 - `git diff --check`: pass
-- The browser suite verified the academic disclaimer, all eight lab entries, all 20 README/JSON template downloads, route response behavior, tablet/mobile overflow and oversized API request rejection; downloaded scaffolds were not executed.
+- The browser suite verified the academic disclaimer, all eight lab entries, all 20 README/JSON template downloads, route response behavior, tablet/mobile overflow, oversized API request rejection and default hosted-inference availability; downloaded scaffolds were not executed.
 
 ## 9. Runtime availability
 
-No live provider credentials were used for this validation. Demonstration mode is the only verified execution mode. Hosted provider inference and server embeddings are implemented but live-unverified. Local Ollama connectivity is configuration-only until a local server and model are available. Keep preview inference in simulated mode; do not expose hosted inference until deployment configuration, spending limits and durable abuse controls are approved and verified.
+No live provider credentials were used for this validation. Demonstration mode is the only verified execution mode. Hosted provider inference and server embeddings are code-gated off, even if credentials are configured. Local Ollama connectivity is configuration-only until a local server and model are available. Keep preview inference in simulated mode; hosted calls must remain disabled until server-verified authentication and durable shared usage/spending controls are implemented and approved.
 
 ## 10. Remaining limitations
 
-- No live hosted model or embedding verification
+- Hosted model and embedding execution is blocked by the central gate; no live provider verification
 - No live token-by-token streaming; output buffering is required for full-response PII redaction
-- Live streaming remains blocked pending approved deployment configuration and durable spending/abuse controls
+- Live streaming remains blocked pending server-verified authorization and durable shared spending/abuse controls
 - Production dependency audit reports one moderate `minimatch` advisory; the requested high-severity threshold passes
 - No live Ollama verification
 - No browser pretrained embedding implementation
