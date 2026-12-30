@@ -14,17 +14,18 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 - Fixed-dataset RAG metric calculations
 - An eight-lab proposed course package, ten template manifests, an instructor guide and RC1 release evidence
 - Server-side PII redaction for live Studio/RAG requests; Studio output is buffered for complete-response redaction
+- Server-owned live model selection: client-supplied model IDs are rejected and execution traces report the configured model
 - Bounded API request-body reads and loopback-only Ollama connectivity checks
 
 ## Verification
 
-- `npm run check`: pass; 144 unit tests; route types regenerated before TypeScript
+- `npm run check`: pass; 145 unit tests; route types regenerated before TypeScript
 - `npm run build`: pass
 - `npm run test:e2e`: pass; 168 browser tests
-- `npm run test:reliability`: three passes, 144 unit tests per pass
-- `npm audit --omit=dev --audit-level=high`: zero production vulnerabilities
+- `npm run test:reliability`: three passes, 145 unit tests per pass
+- `npm audit --omit=dev --audit-level=high`: passes the high-severity threshold; one moderate `minimatch` advisory is reported
 - `git diff --check`: pass
-- Gitleaks 8.30.1: zero findings in the staged RC1 diff, 36 scanned history commits and source/docs/tests/config; 8 redacted `generic-api-key` heuristic matches remain only in ignored `.next` metadata
+- Gitleaks 8.30.1: zero findings in the follow-up staged diff, 38 history commits and rescanned source/docs/tests/config; 8 redacted `generic-api-key` heuristic matches remain only in ignored `.next` metadata from the earlier generated-artifact scan
 - Browser-tested all ten template pairs (20 files); these are non-executable README/JSON manifests, not runnable packages
 - Browser-tested desktop/mobile flows, a tablet viewport, academic disclaimer and oversized API rejection
 
@@ -65,4 +66,4 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 
 ## Release guards
 
-Do not merge to `main`, create a release tag or promote production. Live inference stays disabled unless credentials, model selection, spending limits and durable abuse/approval controls are independently approved and verified. The live stream route still accepts a caller-supplied model ID; the preview must remain in demonstration mode.
+Do not merge to `main`, create a release tag or promote production. Live inference stays disabled unless credentials, spending limits and durable abuse/approval controls are independently approved and verified. The streaming route uses only the server-configured `AI_MODEL` and rejects caller-supplied model IDs; the preview must remain in demonstration mode.

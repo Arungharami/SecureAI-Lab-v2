@@ -35,7 +35,7 @@ This matrix distinguishes implemented behavior from live integrations. It does n
 | MCP approval checkpoint | Demonstration-only | Short-lived, single-use tokens are self-issued and do not authorize consequential actions |
 | Server embedding endpoint | Implemented but live unverified | Credentials absent; 503 is returned honestly |
 | Browser embedding model | Not implemented | TensorFlow Universal Sentence Encoder dependency conflict blocked a compatible implementation |
-| Live provider streaming | Blocked | `AI_MODE`, `AI_GATEWAY_API_KEY`, `AI_MODEL` unavailable; caller-selected stream model remains untrusted |
+| Live provider streaming | Blocked | Caller-selected models are rejected; deployment credentials, spending limits and durable abuse controls remain unavailable or unverified |
 
 ## Studios and laboratories
 

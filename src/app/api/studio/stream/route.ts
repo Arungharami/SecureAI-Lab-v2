@@ -8,13 +8,12 @@ import { readLimitedText } from "@/lib/http/read-limited-text";
 
 const limiter = createRateLimiter(10, 60_000);
 const requestSchema = z.object({
-  model: z.string().trim().min(1).max(160),
   system: z.string().max(4000).default(""),
   prompt: z.string().trim().min(1).max(4000),
   temperature: z.number().min(0).max(2).default(0.3),
   topP: z.number().min(0).max(1).default(0.9),
   maxOutputTokens: z.number().int().min(16).max(4000).default(600),
-});
+}).strict();
 
 function json(body: unknown, status = 200) {
   return Response.json(body, { status, headers: { "Cache-Control": "no-store" } });
@@ -59,7 +58,7 @@ export async function POST(req: Request) {
 
   try {
     const result = streamText({
-      model: gateway(parsed.data.model || status.model),
+      model: gateway(status.model),
       instructions: redactPii(parsed.data.system).text,
       prompt: redactPii(parsed.data.prompt).text,
       temperature: parsed.data.temperature,
@@ -75,6 +74,7 @@ export async function POST(req: Request) {
         "Content-Type": "text/plain; charset=utf-8",
         "X-Content-Type-Options": "nosniff",
         "X-SecureAI-Execution": "live",
+        "X-SecureAI-Model": status.model,
         "Cache-Control": "no-store",
       },
     });

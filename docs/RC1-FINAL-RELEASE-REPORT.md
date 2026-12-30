@@ -52,7 +52,7 @@ SecureAI Cyber Defense Copilot is represented by project milestones and the shar
 - Ollama runtime checks allow only HTTP loopback on port 11434 and reject redirects.
 - MCP protocol execution is limited to a fixed synthetic tool allowlist. Per-tool switches are local demonstration controls, not server-side user authorization.
 - Studio and MCP approval tokens bind to a workflow/tool and caller IP, are single-use in process memory, and are issued only through same-origin-validated endpoints. Any caller can request them; they are demo gates, not independently authenticated human approval, and no consequential action is authorized.
-- Live stream requests still accept a caller-supplied model ID; enforce an operator-owned allowlist before any hosted streaming is enabled.
+- Live streaming rejects caller-supplied model IDs and uses only the server-configured `AI_MODEL`; hosted streaming remains blocked until deployment credentials, spending limits and durable abuse controls are approved and verified.
 - `server-only` markers are absent from `src/lib/ai/provider.ts` and `src/lib/auth/session.ts`; current import sites are server-side and no client leak was found, but restoring these markers remains defense-in-depth follow-up.
 - Process-local approval and rate-limit state is not durable or distributed.
 - Private workspace authorization remains fail closed.
@@ -63,32 +63,32 @@ SecureAI Cyber Defense Copilot is represented by project milestones and the shar
 ## 7. Secret scan
 
 - Gitleaks 8.30.1 official Windows release checksum was verified before use.
-- Final staged-change scan: zero findings. Gitleaks scanned the complete staged RC1 diff, including intended new files.
-- Committed Git history scan: zero findings in 36 commits.
-- Full scans of `src`, `tests`, `docs`, `.github`, `scripts`, `.env.example`, `package.json` and `package-lock.json`: zero findings. Generated `test-results` also had zero findings.
+- Follow-up staged-diff scan after the model-selection fix: zero findings. A `--all` Git history scan covered 38 commits with zero findings.
+- Follow-up scans of `src`, `tests`, `docs`, `.github`, `scripts`, `.env.example` and `package.json`: zero findings. Earlier scans also covered `package-lock.json` and generated `test-results` with zero findings.
 - The ignored `.next` scan reported 8 `generic-api-key` heuristic matches in generated Next.js metadata. Output was redacted and reviewed by rule/path only; `.next` is not staged or committed. This is not a blanket claim that generated artifacts contain no secret-like values.
 - Template exports are generated in browser tests and verified as README/JSON only; no archives or executable files are produced.
-- The existing Gitleaks CI workflow scans the pushed branch and full Git history; its RC1 result remains pending until CI completes.
+- The Gitleaks CI workflow must complete for the pushed follow-up commit before its result can be recorded here.
 
 ## 8. Automated test results
 
-- `npm run check`: pass; 144 unit tests; `next typegen` now runs before TypeScript to regenerate stale route types
+- `npm run check`: pass; 145 unit tests; `next typegen` now runs before TypeScript to regenerate stale route types
 - `npm run build`: pass
 - `npm run test:e2e`: pass; 168 browser tests
-- `npm run test:reliability`: pass; clean, warm-1 and warm-2 with 144 tests each
-- `npm audit --omit=dev --audit-level=high`: zero vulnerabilities
+- `npm run test:reliability`: pass; clean, warm-1 and warm-2 with 145 tests each
+- `npm audit --omit=dev --audit-level=high`: passes the high-severity threshold; one moderate `minimatch` advisory is reported
 - `git diff --check`: pass
 - The browser suite verified the academic disclaimer, all eight lab entries, all 20 README/JSON template downloads, route response behavior, tablet/mobile overflow and oversized API request rejection; downloaded scaffolds were not executed.
 
 ## 9. Runtime availability
 
-No live provider credentials were used for this validation. Demonstration mode is the only verified execution mode. Hosted provider inference and server embeddings are implemented but live-unverified. Local Ollama connectivity is configuration-only until a local server and model are available. Keep preview inference in simulated mode; do not expose hosted inference until model-selection and cost/abuse controls are approved.
+No live provider credentials were used for this validation. Demonstration mode is the only verified execution mode. Hosted provider inference and server embeddings are implemented but live-unverified. Local Ollama connectivity is configuration-only until a local server and model are available. Keep preview inference in simulated mode; do not expose hosted inference until deployment configuration, spending limits and durable abuse controls are approved and verified.
 
 ## 10. Remaining limitations
 
 - No live hosted model or embedding verification
 - No live token-by-token streaming; output buffering is required for full-response PII redaction
-- Caller-controlled model selection remains a live streaming blocker
+- Live streaming remains blocked pending approved deployment configuration and durable spending/abuse controls
+- Production dependency audit reports one moderate `minimatch` advisory; the requested high-severity threshold passes
 - No live Ollama verification
 - No browser pretrained embedding implementation
 - No complete capstone reference implementation

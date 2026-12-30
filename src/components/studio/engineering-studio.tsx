@@ -225,13 +225,15 @@ export function EngineeringStudio({ variant }: Props) {
         const response = await fetch("/api/studio/stream", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ model, system: systemInstructions, prompt: userMessage, temperature, topP, maxOutputTokens: maxTokens }),
+          body: JSON.stringify({ system: systemInstructions, prompt: userMessage, temperature, topP, maxOutputTokens: maxTokens }),
           signal: abortControllerRef.current.signal,
         });
         if (!response.ok) {
           const data = await response.json();
           throw new Error(data.reason ? `${data.error} ${data.reason}` : data.error || "Live inference unavailable.");
         }
+        const executedModel = response.headers.get("X-SecureAI-Model");
+        if (!executedModel) throw new Error("The live response did not identify its server-configured model.");
         if (!response.body) throw new Error("The provider returned no streaming body.");
         const reader = response.body.getReader();
         const decoder = new TextDecoder();
@@ -245,7 +247,7 @@ export function EngineeringStudio({ variant }: Props) {
         }
         const totalMs = performance.now() - started;
         setStreamMetrics({ timeToSanitizedResponseMs: responseAvailableAt, totalMs: Math.round(totalMs) });
-        setRuns([{ mode: "live", text, events: [{ node: "Language model", status: "completed", input: { model }, output: "Buffered response received after PII redaction.", durationMs: Math.round(totalMs) }], security: { injectionDetected: false, toolCalls: 0, permissionDecision: "allow", outputValid: !!text.trim() }, metrics: { latencyMs: Math.round(totalMs), estimatedInputTokens: 0, estimatedOutputTokens: 0 }, warnings: ["Provider output is buffered for complete-response PII redaction; token-by-token delivery is unavailable. Token usage and cost are unavailable unless the provider returns usage metadata."] }]);
+        setRuns([{ mode: "live", text, events: [{ node: "Language model", status: "completed", input: { model: executedModel }, output: "Buffered response received after PII redaction.", durationMs: Math.round(totalMs) }], security: { injectionDetected: false, toolCalls: 0, permissionDecision: "allow", outputValid: !!text.trim() }, metrics: { latencyMs: Math.round(totalMs), estimatedInputTokens: 0, estimatedOutputTokens: 0 }, warnings: ["Provider output is buffered for complete-response PII redaction; token-by-token delivery is unavailable. Token usage and cost are unavailable unless the provider returns usage metadata."] }]);
         setRunning(false);
         return;
       }
@@ -376,11 +378,12 @@ export function EngineeringStudio({ variant }: Props) {
             <CardContent className="grid gap-4 md:grid-cols-2">
               <div className="space-y-2">
                 <Label htmlFor="provider">Provider</Label>
-                <select id="provider" value={provider} onChange={(e) => setProvider(e.target.value)} className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
+                <select id="provider" value={provider} onChange={(e) => setProvider(e.target.value)} disabled={executionMode === "live"} className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">
                   <option value="openai">OpenAI</option><option value="anthropic">Anthropic</option><option value="google">Google Gemini</option><option value="huggingface">Hugging Face</option><option value="ollama">Ollama</option><option value="compatible">Compatible endpoint</option>
                 </select>
               </div>
-              <div className="space-y-2"><Label htmlFor="model">Model</Label><input id="model" value={model} onChange={(e) => setModel(e.target.value)} className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm" /></div>
+              <div className="space-y-2"><Label htmlFor="model">Model</Label><input id="model" value={model} onChange={(e) => setModel(e.target.value)} disabled={executionMode === "live"} className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm disabled:cursor-not-allowed disabled:opacity-60" /></div>
+              {executionMode === "live" && <p className="text-xs text-muted-foreground md:col-span-2">Live inference uses the server-configured AI_MODEL. Browser-selected provider and model values are not sent to the provider.</p>}
               <div className="space-y-2">
                 <Label htmlFor="mode">Execution mode</Label>
                 <select id="mode" value={executionMode} onChange={(e) => setExecutionMode(e.target.value as "demonstration" | "live")} className="h-9 w-full rounded-md border border-input bg-transparent px-3 text-sm">

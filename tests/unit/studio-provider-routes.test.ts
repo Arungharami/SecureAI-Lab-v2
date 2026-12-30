@@ -73,7 +73,6 @@ describe("live Studio provider routes", () => {
 
   it("redacts model inputs and buffers/redacts the complete streamed response", async () => {
     const response = await streamStudio(request("/api/studio/stream", {
-      model: "openai/test-model",
       system: "Contact student@example.test",
       prompt: "Please contact student@example.test",
       temperature: 0.2,
@@ -85,7 +84,20 @@ describe("live Studio provider routes", () => {
     const providerInput = aiMocks.streamText.mock.calls[0][0];
     expect(providerInput.instructions).not.toContain("student@example.test");
     expect(providerInput.prompt).not.toContain("student@example.test");
+    expect(aiMocks.gateway).toHaveBeenCalledWith("openai/test-model");
+    expect(response.headers.get("X-SecureAI-Model")).toBe("openai/test-model");
     expect(await response.text()).not.toContain("student@example.test");
+  });
+
+  it("rejects caller-selected streaming models before contacting the provider", async () => {
+    const response = await streamStudio(request("/api/studio/stream", {
+      model: "openai/attacker-selected-model",
+      prompt: "Hello",
+    }));
+
+    expect(response.status).toBe(400);
+    expect(aiMocks.gateway).not.toHaveBeenCalled();
+    expect(aiMocks.streamText).not.toHaveBeenCalled();
   });
 
   it("redacts the RAG query before embedding and returning it", async () => {
