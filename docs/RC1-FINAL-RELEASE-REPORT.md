@@ -95,7 +95,8 @@ No live provider credentials were used for this validation. Demonstration mode i
 - No clean-environment template execution
 - No authenticated cross-user private workspace
 - No distributed rate limiting or approval persistence
-- No RC1 preview deployment or instructor live review at the time of this local report
+- Vercel preview deployment completed for the pushed code commit; browser access and runtime configuration remain unverified because the deployment requires Vercel SSO
+- No instructor live review
 - No merge, tag or production release
 
 ## 11. GitHub branch status
@@ -103,19 +104,25 @@ No live provider credentials were used for this validation. Demonstration mode i
 Repository: `Arungharami/SecureAI-Lab-v2`
 Branch: `feature/secureai-studio-v3`
 Default branch: `main`
-Local base: `aa6f35e` (same as `main` before the RC1 commit). The feature branch has not yet been pushed.
+Base: `aa6f35e` (same as `main` before RC1).
+Pushed RC1 code commit: `cb15a4c2dab09d51b9f7c9c526b422bc5ba109cd`
+The working tree was clean after pushing.
 
 ## 12. Pull request readiness
 
-The proposed PR title is:
+Draft pull request: [#20](https://github.com/Arungharami/SecureAI-Lab-v2/pull/20)
 
-`SecureAI Lab 3.0 RC1 — Interactive AI Security Engineering Studios and Spring 2027 Course Readiness`
+Title: `SecureAI Lab 3.0 RC1 — Interactive AI Security Engineering Studios and Spring 2027 Course Readiness`
 
-Commit, push and draft-PR authorization has been granted. The authorized workflow is pending the RC1 commit.
+GitHub Actions run `52665977141` passed lint/typecheck/unit/build/E2E, dependency audit and secret scan. Vercel preview deployment checks also passed. The PR remains draft and unmerged.
 
 ## 13. Vercel preview readiness
 
-The existing `secureai-lab` Vercel Git integration is documented to deploy branch previews automatically. After pushing, verify the exact commit's deployment status and protection before sharing its URL. The dashboard could not be opened in this session; preview URL and preview runtime status are not yet verified. Preserve the existing project and deployment guards; paid inference must remain disabled.
+The existing Vercel project created the preview successfully:
+
+`https://secureai-lab-v2-git-feature-secu-9c1555-aruns-projects-ba93fc58.vercel.app`
+
+The browser redirected to Vercel SSO, confirming the preview is protected. App pages, live/private workflows and Vercel runtime environment variables could not be verified without authorized preview access. Do not distribute the URL until an instructor reviewer has access and the preview is confirmed to be in demonstration mode with hosted inference disabled. The existing production project was not changed.
 
 ## 14. Instructor review checklist
 
@@ -124,8 +131,9 @@ The existing `secureai-lab` Vercel Git integration is documented to deploy branc
 - Confirm whether live provider and spending are authorized.
 - Confirm whether local Ollama is supported.
 - Review template and capstone scope (templates are non-executable learning manifests; capstone remains incomplete).
+- Grant protected preview access and confirm the deployed runtime remains in demonstration mode with no live provider enabled.
 - Approve merge and preview deployment separately.
 
 ## 15. Production recommendation
 
-Do not merge or promote production in this state. RC1 is suitable for instructor review only after the branch is committed and a protected preview is authorized.
+Do not merge or promote production in this state. The draft PR and protected preview are ready for an authorized instructor review; access and deployed runtime configuration still require confirmation.

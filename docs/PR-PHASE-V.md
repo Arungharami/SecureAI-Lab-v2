@@ -6,7 +6,7 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 
 - Runtime setup and live-unavailability reporting
 - Server-side hosted and embedding API endpoints
-- Graph-dependent agent execution and server-side approval enforcement
+- Deterministic agent graph execution with self-issued demonstration approval gates (not authenticated human approval)
 - TensorFlow.js neural-network training
 - Transformer attention visualization
 - Official MCP protocol execution
@@ -35,9 +35,17 @@ This branch advances the independently developed SecureAI Lab supplementary plat
 - Local Ollama inference
 - Full eight-lab course package (the package is proposed and not independently end-to-end verified)
 - Complete capstone reference implementation
-- Vercel preview deployment for the final pushed RC1 SHA
+- Vercel preview runtime configuration and in-app browser validation (deployment requires Vercel SSO)
 - Classroom use, instructor approval and production promotion
 - Independently authenticated human approval; approval tokens are self-issued demonstration gates only
+
+## GitHub and preview status
+
+- Pushed code commit: `cb15a4c2dab09d51b9f7c9c526b422bc5ba109cd`
+- Draft PR: https://github.com/Arungharami/SecureAI-Lab-v2/pull/20
+- CI run `52665977141`: lint/typecheck/unit/build/E2E, dependency audit and secret scan all passed for the pushed code commit.
+- Vercel deployed the preview successfully: https://secureai-lab-v2-git-feature-secu-9c1555-aruns-projects-ba93fc58.vercel.app
+- The preview redirects to Vercel SSO. In-app workflows and deployed environment variables could not be verified. Confirm demonstration-only runtime configuration before sharing access.
 
 ## Runtime and deployment
 
