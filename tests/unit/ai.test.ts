@@ -2,7 +2,7 @@ import { describe, expect, it, vi } from "vitest";
 import { checkOutput, detectPromptInjection, redactPii, requestsGradedWork } from "@/lib/ai/guardrails";
 import { retrieve } from "@/lib/ai/knowledge";
 import { PROMPTS } from "@/lib/ai/prompts";
-import { aiStatus } from "@/lib/ai/provider";
+import { aiStatus, liveGenerator } from "@/lib/ai/provider";
 import { createRateLimiter } from "@/lib/ai/rate-limit";
 import { handleChat } from "@/lib/ai/service";
 
@@ -11,6 +11,14 @@ describe("guardrails", () => {
     const r = redactPii("Email jane.doe@fau.edu or call 561-555-0123, ID Z12345678, SSN 123-45-6789");
     expect(r.text).not.toMatch(/jane|0123|12345678|6789/);
     expect(new Set(r.findings.map((f) => f.type))).toEqual(new Set(["email", "phone", "student-id", "ssn"]));
+  });
+
+  it("redacts personal data from both model inputs and outputs", () => {
+    const input = redactPii("Contact jane.doe@fau.edu about student id 12345678");
+    const output = redactPii("The student is jane.doe@fau.edu");
+    expect(input.text).not.toContain("jane.doe@fau.edu");
+    expect(input.text).not.toContain("12345678");
+    expect(output.text).not.toContain("jane.doe@fau.edu");
   });
 
   it("detects injection attempts", () => {
@@ -86,10 +94,15 @@ describe("chat service", () => {
 });
 
 describe("provider configuration", () => {
-  it("stays simulated without explicit live mode and key", () => {
+  it("keeps hosted inference disabled even when live credentials are configured", () => {
     expect(aiStatus({} as NodeJS.ProcessEnv).mode).toBe("simulated");
     expect(aiStatus({ AI_MODE: "live" } as unknown as NodeJS.ProcessEnv).mode).toBe("simulated");
-    expect(aiStatus({ AI_MODE: "live", AI_GATEWAY_API_KEY: "k" } as unknown as NodeJS.ProcessEnv).mode).toBe("live");
+    const env = { AI_MODE: "live", AI_GATEWAY_API_KEY: "test-only", AI_MODEL: "openai/test-model" } as unknown as NodeJS.ProcessEnv;
+    const status = aiStatus(env);
+    expect(status.mode).toBe("simulated");
+    expect(status.model).toBeNull();
+    expect(status.reason).toMatch(/authenticated access and durable shared usage limits/i);
+    expect(liveGenerator(env)).toBeUndefined();
   });
 });
 

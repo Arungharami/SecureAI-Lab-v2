@@ -2,6 +2,7 @@ import { ZodError } from "zod";
 import { liveGenerator } from "@/lib/ai/provider";
 import { createRateLimiter } from "@/lib/ai/rate-limit";
 import { handleChat } from "@/lib/ai/service";
+import { readLimitedText } from "@/lib/http/read-limited-text";
 
 const limiter = createRateLimiter(20, 60_000);
 const MAX_BODY_BYTES = 8 * 1024;
@@ -34,12 +35,12 @@ export async function POST(req: Request) {
   if (!rl.allowed) {
     return json({ error: "Too many requests. Please wait a minute." }, 429, { "Retry-After": String(Math.ceil(rl.resetMs / 1000)) });
   }
-  const raw = await req.text();
-  if (raw.length > MAX_BODY_BYTES) return json({ error: "Request body too large." }, 413);
+  const limited = await readLimitedText(req, MAX_BODY_BYTES);
+  if (!limited.ok) return json({ error: "Request body too large." }, 413);
 
   let body: unknown;
   try {
-    body = JSON.parse(raw);
+    body = JSON.parse(limited.text);
   } catch {
     return json({ error: "Invalid JSON." }, 400);
   }

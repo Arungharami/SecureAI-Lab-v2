@@ -15,13 +15,13 @@ Format: context → decision → consequences. Status: Accepted unless noted.
 **Context.** Nonce-based CSP forces dynamic rendering of every page under Cache Components. **Decision.** Static CSP in `next.config.ts` with `'unsafe-inline'` scripts, strict `object-src`, `base-uri`, `form-action` and `frame-ancestors`. **Consequences.** Weaker XSS mitigation; offset by never rendering untrusted HTML. Revisit in v1.1.
 
 ## ADR-005: Offline simulated AI by default
-**Decision.** Assistants answer from BM25 retrieval over approved course knowledge, without network calls, unless `AI_MODE=live` and `AI_GATEWAY_API_KEY` are set on the server. Responses are labelled `simulated` or `live`. **Consequences.** Zero cost and no data leaves the app by default; answers are less fluent.
+**Decision.** Assistants answer from BM25 retrieval over approved course knowledge without network calls. Hosted inference is code-gated off; `AI_MODE=live` and `AI_GATEWAY_API_KEY` alone cannot activate it. Responses are labelled as deterministic demonstrations. **Consequences.** No provider cost or conversation data leaving the app in this release; answers are less fluent. Re-enable only after server-verified authentication and durable shared rate/spending controls are implemented and approved.
 
 ## ADR-006: Layered AI guardrails before and after the model
 **Decision.** PII redaction, prompt-injection screening and graded-work refusal run before any model call; injection and graded-work requests never reach a live model. Output is filtered for leaked prompt markers, images and HTML. **Consequences.** Pattern-based screens can miss novel attacks; they reduce, not eliminate, risk.
 
 ## ADR-007: In-memory rate limiting
-**Decision.** Fixed-window limiter (20 requests/minute per client key, bounded key map) in the chat route. **Consequences.** Per instance and reset on cold start; acceptable while AI is offline. Use Vercel Firewall or a shared store before enabling live AI publicly.
+**Decision.** Fixed-window limiter (20 requests/minute per client key, bounded key map) in the chat route. **Consequences.** Per instance and reset on cold start; it is not a spending control and cannot protect hosted inference across serverless instances. Hosted inference remains code-gated off until durable shared rate and spending limits are verified.
 
 ## ADR-008: Defer Mermaid, KaTeX and MDX
 **Decision.** Learning content is typed TypeScript data rendered by components; diagrams use HTML/CSS. **Consequences.** Smaller bundle and simpler CSP. Revisit when content needs equations or complex diagrams.

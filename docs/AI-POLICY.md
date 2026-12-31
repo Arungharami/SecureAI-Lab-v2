@@ -12,18 +12,16 @@ This describes how the platform's assistants behave. The **course** AI policy is
 
 ## Behaviour
 
-- **Labelled**: every response states `Simulated response (offline)` or live mode, and cites the course knowledge it used.
+- **Labelled**: assistant responses identify the deterministic offline simulation and cite the course knowledge they used. Hosted responses are unavailable in this release.
 - **Grounded**: answers come from approved course knowledge (retrieval); out-of-scope questions are redirected.
 - **No graded work**: the tutor gives hints and explanations; it refuses to write assignments, answer quiz or exam questions, or reveal solutions.
 - **No grading**: no assistant assigns, predicts or submits grades.
-- **Input protection**: personal data is redacted, and prompt-injection attempts are refused before any model call.
-- **Output protection**: confidential prompt markers, images and HTML are removed from responses.
-- **Data**: messages are not stored. In live mode, redacted text goes through the Vercel AI Gateway to the configured provider. Do not enter protected student records, private employment information or confidential course materials.
+- **Input protection**: personal data is redacted before every configured provider call; prompt-injection attempts are refused on the chat path.
+- **Output protection**: chat output is checked for confidential prompt markers, images and HTML; Studio and RAG provider output is redacted for personal data before returning it.
+- **Data**: messages are not stored. This release does not send conversation text to a hosted AI provider. Do not enter protected student records, private employment information or confidential course materials.
 
-## Enabling live mode
+## Hosted inference availability
 
-Set `AI_MODE=live` and `AI_GATEWAY_API_KEY` in the Vercel project's server environment, then:
+Hosted inference is deliberately disabled in code. Setting `AI_MODE=live` or configuring `AI_GATEWAY_API_KEY` does not enable provider calls. Before hosted access can be enabled, the deployment must provide server-verified caller authentication, durable shared rate and spending limits, and documented authorization. The process-local limiter is not a substitute for those controls.
 
-1. Review the threat model's denial-of-service row.
-2. Configure firewall rate limits.
-3. Record the change in the approval register.
+Studio responses are buffered until complete so personal data can be redacted across the full output; token-by-token delivery is unavailable.

@@ -1,4 +1,3 @@
-import "server-only";
 import { can, type Permission, type Role } from "./permissions";
 
 /**

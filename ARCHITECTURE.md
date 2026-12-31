@@ -17,7 +17,7 @@ flowchart LR
     Chat["POST /api/ai/chat<br/>guardrails, rate limit"]
     WS["GET /api/workspace<br/>deny by default (503)"]
   end
-  Gateway["Vercel AI Gateway<br/>(only if AI_MODE=live)"]
+  Gateway["Vercel AI Gateway<br/>(future integration; code-gated off)"]
   UI -->|HTTPS| Pages
   UI -->|same-origin JSON| Chat
   Chat -.->|redacted prompt| Gateway
